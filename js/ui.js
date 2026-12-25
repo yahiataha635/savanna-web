@@ -164,7 +164,9 @@ function syncMobileView() {
   if (el.mobileTabs) {
     $$('.mtab', el.mobileTabs).forEach((b) => {
       const bpi = Number(b.dataset.board);
-      b.textContent = G.players[bpi].name;
+      b.textContent = G.mode === 'duo'
+        ? `PLAYER ${bpi + 1}`
+        : (bpi === 0 ? 'YOUR BOARD' : 'OPPONENT');
       b.classList.toggle('on', bpi === pi);
     });
   }
