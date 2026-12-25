@@ -233,6 +233,12 @@ body::before{
 .card-art img{
   width:100%; height:100%; object-fit:cover; display:block;
 }
+.card-back{
+  background:repeating-linear-gradient(45deg,#356041 0 6px,#2F5639 6px 12px);
+  border-color:#4C7D55;
+  color:#DDEBD6; font-size:7px; font-weight:800; letter-spacing:.14em;
+  display:grid; place-items:center; text-align:center;
+}
 .card-name{
   margin:0; padding:0 6px;
   font-family:"Source Serif 4",Georgia,serif;
@@ -649,7 +655,13 @@ body::before{
   .card-top{font-size:10px; padding:4px 8px}
   .card-pts{font-size:10px; padding:0 7px}
   .card-art{width:62%; margin:8px auto 5px}
-  .card-name{font-size:13.5px; padding:0 8px; line-height:1.2}
+  .card-back{
+  background:repeating-linear-gradient(45deg,#356041 0 6px,#2F5639 6px 12px);
+  border-color:#4C7D55;
+  color:#DDEBD6; font-size:7px; font-weight:800; letter-spacing:.14em;
+  display:grid; place-items:center; text-align:center;
+}
+.card-name{font-size:13.5px; padding:0 8px; line-height:1.2}
   .card-sci{font-size:9.5px}
   .card-facts{padding:6px 8px 8px; gap:4px}
   .card-facts div{font-size:9.5px; line-height:1.45}

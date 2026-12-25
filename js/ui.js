@@ -109,7 +109,7 @@ function handHTML(pi) {
         <div class="hand">
           ${p.hand.map(() => `<article class="card" style="background:linear-gradient(160deg,#2F6B3C,#25522F);border-color:#24462C">
              <div class="card-top" style="background:#24462C"><span>SAVANNA</span><span class="card-pts">?</span></div>
-             <div class="card-art" style="background:#3C6B45;border-color:#4C7D55;color:#DDEBD6">🌿</div>
+             <div class="card-art card-back" aria-hidden="true"><span>SAVANNA</span></div>
              <h4 class="card-name" style="color:#E7F0DF">Face down</h4>
              <div class="card-sci" style="color:#A9C4A2">bot card</div>
            </article>`).join('')}
