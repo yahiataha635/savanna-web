@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>SAVANNA WEB — the savanna food web card game</title>
+<meta name="description" content="A card game about the savanna food web: each player builds a feeding web on their board while the weather tries to break it. Whoever built a web, not a single chain, is still standing at the end." />
+<meta name="theme-color" content="#F2EAD6" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232F6B3C'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle'%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">SAVANNA WEB</span>
+      <span class="brand-sub">the savanna food web game</span>
+    </div>
+    <div class="phase-wrap">
+      <span class="phase-chip" id="phaseChip" data-phase="grow">GROW</span>
+      <span class="phase-ar" id="phaseAr">Grow</span>
+    </div>
+    <div class="topbar-right">
+      <span class="round-chip" id="roundChip">ROUND 1 / 6</span>
+      <button class="ghost-btn" id="rulesBtn" type="button" aria-label="Rules">RULES</button>
+      <button class="ghost-btn icon" id="restartBtn" type="button" title="New game" aria-label="New game">↺</button>
+    </div>
+  </header>
+
+  <nav class="mtabs" id="mobileTabs" aria-label="Switch board">
+    <button class="mtab" data-board="0" type="button">YOUR BOARD</button>
+    <button class="mtab" data-board="1" type="button">OPPONENT</button>
+  </nav>
+
+  <main class="table" id="table">
+    <section class="board" data-p="0" id="board0" aria-label="Your board"></section>
+
+    <aside class="center">
+      <div class="deck-row">
+        <button class="deck deck-main" id="deckMain" type="button">
+          <span class="deck-top">SAVANNA WEB</span>
+          <span class="deck-sub" id="deckCount">30 cards</span>
+        </button>
+        <button class="deck deck-event" id="deckEvent" type="button">
+          <span class="deck-top">EVENT DECK</span>
+          <span class="deck-sub" id="eventCount">8 events</span>
+        </button>
+      </div>
+      <button class="cta" id="actionBtn" type="button">Start the round</button>
+      <div class="turn-info" id="turnInfo"></div>
+    </aside>
+
+    <section class="board" data-p="1" id="board1" aria-label="Opponent board"></section>
+  </main>
+
+  <footer class="logbar">
+    <div class="log-title">ROUND LOG</div>
+    <div class="log-scroll" id="log"></div>
+  </footer>
+
+</div>
+
+<!-- Start screen -->
+<div class="overlay start-screen" id="startScreen">
+  <div class="start-card">
+    <div class="start-eyebrow">SAVANNA WEB</div>
+    <h1>Build a food web that holds</h1>
+    <p class="start-lead">A card game about the savanna food web. Six rounds, one weather event every round, and any creature that cannot find its food dies — and its death keeps climbing upward.</p>
+    <ul class="start-points">
+      <li><b>4 cards</b> in your hand and a board in front of you.</li>
+      <li><b>5 rows:</b> producers → primary consumers → secondary consumers → apex predators → scavengers &amp; decomposers.</li>
+      <li><b>The weather</b> turns the table over. Whoever holds a web, not a single chain, is still standing.</li>
+    </ul>
+    <div class="start-actions">
+      <button class="primary-btn" data-mode="bot" type="button">Play against the bot</button>
+      <button class="secondary-btn" data-mode="duo" type="button">Two players, one device</button>
+    </div>
+    <button class="link-btn" id="startRules" type="button">How do we play? Read the rules</button>
+  </div>
+</div>
+
+<!-- Event card -->
+<div class="overlay" id="eventOverlay" hidden>
+  <div class="event-card" id="eventCard">
+    <div class="event-head"><span>EVENT</span><span>WEATHER</span></div>
+    <div class="event-emoji" id="eventEmoji">🔥</div>
+    <h2 id="eventTitle">Wildfire</h2>
+    <p class="event-rule" id="eventRule"></p>
+    <div class="event-why"><span>Why it matters</span><p id="eventWhy"></p></div>
+    <div class="event-foot">
+      <span id="eventMeta">SHARED DECK · round 1 of 6</span>
+      <button class="primary-btn small" id="eventApply" type="button">Apply the event</button>
+    </div>
+  </div>
+</div>
+
+<!-- Score -->
+<div class="overlay" id="scoreOverlay" hidden>
+  <div class="score-card" id="scoreCard"></div>
+</div>
+
+<!-- Rules -->
+<div class="overlay" id="rulesOverlay" hidden>
+  <div class="rules-card">
+    <div class="rules-head">
+      <h2>SAVANNA WEB — rules</h2>
+      <button class="ghost-btn icon" id="rulesClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="rules-body">
+      <h3>Setup</h3>
+      <p>Two players facing each other, each with their own board. Each player holds 4 cards, the rest form one shared deck in the middle. One of them is the keeper, and the keeper flips the event card every round.</p>
+
+      <h3>The board</h3>
+      <p>Five rows, from the bottom up:</p>
+      <ol class="tier-list">
+        <li><b>Producers</b> — red oat grass, acacia, shrub, marula <span>1 point</span></li>
+        <li><b>Primary Consumers</b> — gazelle, zebra <span>2 points</span></li>
+        <li><b>Secondary Consumers</b> — baboon, hyena, wild dog <span>3 points</span></li>
+        <li><b>Apex Predators</b> — cheetah, lion <span>4 points</span></li>
+        <li><b>Scavengers &amp; Decomposers</b> — vulture, termite <span>2 points</span></li>
+      </ol>
+      <p>Every card shows what it eats, who eats it, and its points.</p>
+
+      <h3>A round</h3>
+      <ol class="rules-steps">
+        <li><b>Grow:</b> each player plays two cards from their hand. A producer goes straight into the first row. Any other creature can only come down if its food is already on that player's board.</li>
+        <li><b>Weather:</b> the keeper flips an event card and it hits both boards.</li>
+        <li><b>Cascade:</b> any creature with no food on its board dies and leaves the board, and the death climbs upward: the grass goes → the zebra starves → the cheetah starves → the lion starves.</li>
+        <li>Each player draws one card from the deck.</li>
+      </ol>
+      <p>Scavengers (vulture, termite) are the exception: they eat carrion and remains, so they never starve.</p>
+
+      <h3>Score (after 6 rounds)</h3>
+      <ul class="rules-score">
+        <li>The points of every creature still standing.</li>
+        <li><b>+5</b> for a full chain still standing (producer → primary → secondary → apex).</li>
+        <li><b>+2</b> for a recycler on the board.</li>
+      </ul>
+
+      <h3>The idea</h3>
+      <p>The same event hits both players. The one who built a web — more than one plant, more than one animal eating the same thing — is still standing. The one who built a single chain loses it all on the first blow.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
