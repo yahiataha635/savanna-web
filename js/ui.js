@@ -255,7 +255,7 @@ function toast(msg, kind = '') {
 
 /* ============ event ============ */
 function showEventCard(ev) {
-  el.eventEmoji.textContent = ev.emoji;
+  el.eventEmoji.innerHTML = ev.icon || '';
   el.eventTitle.textContent = ev.name;
   el.eventRule.textContent = ev.rule;
   el.eventWhy.textContent = ev.why;

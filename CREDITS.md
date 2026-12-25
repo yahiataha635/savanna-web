@@ -16,7 +16,7 @@ All creature photos come from [Wikimedia Commons](https://commons.wikimedia.org/
 - **Cheetah** — https://en.wikipedia.org/wiki/Cheetah
 - **Lion** — https://en.wikipedia.org/wiki/Lion
 - **White-backed vulture** — https://en.wikipedia.org/wiki/White-backed_vulture
-- **Termite** — https://en.wikipedia.org/wiki/Termite
+- **Macrotermes michaelseni** (termite) — https://en.wikipedia.org/wiki/Macrotermes_michaelseni
 
 ## Fonts
 

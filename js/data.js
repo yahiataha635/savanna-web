@@ -162,6 +162,7 @@ const DECK_RECIPE = [
 const EVENTS = [
   {
     id: 'rains',
+    icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 26h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 8 8 0 0 0-1 16z" fill="currentColor" opacity=".85"/><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M17 32l-2 6"/><path d="M25 32l-2 6"/><path d="M33 32l-2 6"/></g></svg>`,
     name: 'First rains', emoji: '🌧️',
     rule: 'The water arrives: every producer gets +1 point, and every primary consumer gets +1 point.',
     why: 'Rain brings the grass back, so the plants grow and the animals that eat them grow with them.',
@@ -169,6 +170,7 @@ const EVENTS = [
   },
   {
     id: 'wildfire',
+    icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c7 9 11 12 11 19a11 11 0 0 1-22 0c0-5 3-8 6-11 0 4 2 6 4 6 2 0 3-2 3-5 0-3-1-6-2-9z" fill="currentColor"/><path d="M24 24c3 4 5 5 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z" fill="#F2EAD6"/></svg>`,
     name: 'Wildfire', emoji: '🔥',
     rule: 'Burns one producer, and takes one animal from the row above it (a primary consumer) with it.',
     why: 'Fire starts in the plants. If you hold more than one plant you lose just one, and the web stays standing.',
@@ -176,6 +178,7 @@ const EVENTS = [
   },
   {
     id: 'drought',
+    icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9" fill="currentColor"/><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M24 6v5"/><path d="M24 37v5"/><path d="M6 24h5"/><path d="M37 24h5"/><path d="M11 11l3.5 3.5"/><path d="M33.5 33.5L37 37"/><path d="M37 11l-3.5 3.5"/><path d="M14.5 33.5L11 37"/></g></svg>`,
     name: 'Drought', emoji: '☀️',
     rule: 'The grazing dries up: one producer dies for each player.',
     why: 'A hit on the base. A player leaning on a single plant has nothing left to eat afterwards.',
@@ -183,6 +186,7 @@ const EVENTS = [
   },
   {
     id: 'locusts',
+    icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="26" rx="9" ry="5.5"/><circle cx="31" cy="23" r="4"/><ellipse cx="14" cy="17" rx="6" ry="4" transform="rotate(-25 14 17)"/><circle cx="36" cy="34" r="3.5"/><ellipse cx="28" cy="37" rx="7" ry="3.6"/></g><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21l-5-7"/><path d="M22 21l1-8"/><path d="M13 30l-4 5"/><path d="M20 31l-1 7"/></g></svg>`,
     name: 'Locust swarm', emoji: '🦗',
     rule: 'The swarm strips the green: one producer dies for each player.',
     why: 'Locusts hit the plants. A wider mix of plants spreads the loss.',
@@ -190,6 +194,7 @@ const EVENTS = [
   },
   {
     id: 'flood',
+    icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M6 18c4-4 8 4 12 0s8 4 12 0 8 4 12 0"/><path d="M6 27c4-4 8 4 12 0s8 4 12 0 8 4 12 0"/><path d="M6 36c4-4 8 4 12 0s8 4 12 0 8 4 12 0"/></g></svg>`,
     name: 'Flood', emoji: '🌊',
     rule: 'Water covers the grazing: one primary consumer dies for each player.',
     why: 'A loss in the second row, and the cascade can climb from there.',
@@ -197,6 +202,7 @@ const EVENTS = [
   },
   {
     id: 'disease',
+    icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11" fill="currentColor" opacity=".9"/><g stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M24 5v6"/><path d="M24 37v6"/><path d="M5 24h6"/><path d="M37 24h6"/><path d="M11 11l4 4"/><path d="M33 33l4 4"/><path d="M37 11l-4 4"/><path d="M15 33l-4 4"/></g><g fill="#F2EAD6"><circle cx="20" cy="21" r="2.2"/><circle cx="28" cy="27" r="2.2"/></g></svg>`,
     name: 'Disease outbreak', emoji: '🦠',
     rule: 'Disease among the animals: one secondary consumer dies for each player.',
     why: 'The middle rows are what link the web together. When they fall, what sits above them falls too.',
@@ -204,6 +210,7 @@ const EVENTS = [
   },
   {
     id: 'poaching',
+    icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M24 4v7"/><path d="M24 37v7"/><path d="M4 24h7"/><path d="M37 24h7"/></g></svg>`,
     name: 'Poaching', emoji: '🎯',
     rule: 'Poachers take one apex predator from each player.',
     why: 'The top of the web comes off easily, but with a wide web the rest keeps living.',
@@ -211,6 +218,7 @@ const EVENTS = [
   },
   {
     id: 'carcass',
+    icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="14" r="5"/><circle cx="18" cy="19" r="4"/><circle cx="36" cy="34" r="5"/><circle cx="30" cy="29" r="4"/><rect x="14" y="15" width="22" height="6" rx="3" transform="rotate(45 25 25)"/></g></svg>`,
     name: 'Carcass bounty', emoji: '🦴',
     rule: 'A big animal dies: every recycler on the board gets +2 points. Nothing dies today.',
     why: 'Scavengers profit from death, so having them in the web raises your score.',
