@@ -947,3 +947,61 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
 .lib-panel .panel-head{padding:15px 22px}
 .lib-panel .panel-head h2{font-size:21px; letter-spacing:.05em}
 @media (max-width:720px){.lib-panel .panel-head{padding:13px 14px}.lib-panel .panel-head h2{font-size:17px}}
+
+/* ================= mobile game screen: fill the screen, nothing cut ================= */
+@media (max-width:720px){
+  html,body{height:100%; overflow:hidden}
+  .app{
+    height:100dvh; max-height:100dvh;
+    display:flex; flex-direction:column; overflow:hidden;
+  }
+  .topbar{flex:0 0 auto}
+  .mtabs{flex:0 0 auto}
+  .table{
+    flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden;
+    padding:10px 8px 14px; scroll-padding-top:10px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .board{flex:0 0 auto}
+  .logbar{flex:0 0 auto}
+  /* hand: exactly two cards per screen */
+  .hand{
+    gap:10px; padding-bottom:12px;
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+  }
+  .hand .card{
+    flex:0 0 calc((100% - 10px) / 2);
+    width:calc((100% - 10px) / 2);
+    scroll-snap-align:start;
+  }
+  /* card art: rectangle, same shape as the cards library */
+  .card-art{
+    width:calc(100% - 16px); margin:7px auto 4px;
+    aspect-ratio:4 / 3; border-radius:9px;
+    border:1px solid var(--card-line);
+  }
+  .card-art img{border-radius:0}
+  .card-back{border-radius:9px}
+  /* empty rows stop hogging the screen */
+  .slots.empty{min-height:34px}
+  .slots.empty::after{font-size:11px; padding:0 8px}
+  .row{padding-block:5px}
+  .row-label{padding-block:5px}
+}
+
+/* empty rows collapse to a thin bar so the hand stays on screen */
+@media (max-width:720px){
+  .slots.empty{min-height:18px; margin-top:2px}
+  .slots.empty::after{font-size:0; content:""; padding:0}
+  .row{padding-block:3px}
+  .row-label{padding-block:4px}
+  .rows{gap:5px}
+  .board-head,.board-top{padding-block:4px}
+  .deck-row{margin-top:6px}
+  .cta{margin-top:6px; padding-block:10px}
+}
+@media (max-width:720px){
+  /* room to scroll the hand clear of the pinned action bar */
+  .table{padding-bottom:96px}
+  .board .hand-wrap{padding-bottom:6px}
+}
