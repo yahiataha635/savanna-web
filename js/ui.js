@@ -203,8 +203,17 @@ function revealRowsWithCards() {
   const topOf = (e) => rows.scrollTop + (rect(e).top - box.top);
   const maxScroll = () => rows.scrollHeight - rows.clientHeight;
   const lastFilled = filled[filled.length - 1];
-  /* rest with the newest filled row's header on the top edge: a row always starts the view, never a sliced card */
-  const target = Math.max(0, Math.round(topOf(lastFilled)));
+  const lastTop = Math.round(topOf(lastFilled));
+  /* want the newest filled row sitting on the bottom edge ... */
+  const desired = Math.round(lastTop + rect(lastFilled).height - box.height);
+  /* ... but only ever rest with a row header on the top edge, never a sliced card */
+  let target = 0;
+  [...rows.querySelectorAll('.row')].forEach((r) => {
+    const c = Math.round(topOf(r));
+    if (c <= desired + 1 && c > target) target = c;
+  });
+  /* if that would hide the newest row below the fold, start the view at that row instead */
+  if (lastTop >= target + box.height) target = Math.max(0, lastTop);
   if (target > maxScroll() + 1) rows.style.paddingBottom = Math.ceil(target - maxScroll() + 2) + 'px';
   rows.scrollTop = target;
   rows.classList.toggle('is-scrolled', rows.scrollTop > 2);
