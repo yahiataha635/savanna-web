@@ -305,6 +305,27 @@ async function applyEvent() {
     logLine('The event bonus went onto the cards already on the board', 'good');
   }
 
+  if (ev.effect.addProducer) {
+    for (let k = 0; k < ev.effect.addProducer; k++) {
+      for (const pi of [0, 1]) {
+        let idx = G.deck.findIndex((c) => CARDS[c.id].tier === 'producer');
+        if (idx < 0) {
+          if (G.discard.length) {
+            G.deck = G.deck.concat(G.discard);
+            G.discard = [];
+            idx = G.deck.findIndex((c) => CARDS[c.id].tier === 'producer');
+          }
+        }
+        if (idx < 0) { logLine('The deck has no producers left to add', ''); continue; }
+        const [card] = G.deck.splice(idx, 1);
+        G.players[pi].board.producer.push(card);
+        logLine(`<b>${ev.name}</b> put ${CARDS[card.id].name} into ${G.players[pi].name}'s web`, 'good');
+      }
+    }
+    renderAll();
+    await sleep(420);
+  }
+
   if (ev.effect.remove) {
     for (const [tier, n] of Object.entries(ev.effect.remove)) {
       for (let k = 0; k < n; k++) {
@@ -326,11 +347,14 @@ async function applyEvent() {
 }
 
 async function killCard(pi, uid) {
-  const el = document.querySelector(`#board${pi} [data-uid="${uid}"]`);
-  if (el) {
-    el.classList.add('dying');
-    await sleep(560);
+  const card = allBoardCards(pi).find((c) => c.uid === uid);
+  const node = document.querySelector(`#board${pi} [data-uid="${uid}"]`);
+  if (card && typeof showDyingCard === 'function') showDyingCard(pi, card);
+  if (node) {
+    node.classList.add('dying');
+    await sleep(660);
   }
+  if (typeof clearDyingCard === 'function') clearDyingCard();
   const p = G.players[pi];
   ROW_ORDER.forEach((tier) => {
     p.board[tier] = p.board[tier].filter((c) => c.uid !== uid);
@@ -431,6 +455,7 @@ function computeScore(pi) {
   return {
     name: p.name, avatar: p.avatar,
     base, count, chainBonus, recyclerBonus, tiers,
+    cards: allBoardCards(pi),
     total: base + chainBonus + recyclerBonus,
   };
 }

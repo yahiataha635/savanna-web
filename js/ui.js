@@ -29,6 +29,7 @@ const el = {
   scoreCard: $('#scoreCard'),
   rulesOverlay: $('#rulesOverlay'),
   mobileTabs: $('#mobileTabs'),
+  inspector: $('#inspector'),
 };
 
 const PHASES = {
@@ -61,11 +62,14 @@ function cardHTML(card, opts = {}) {
   if (opts.selected) classes.push('selected');
   if (opts.unplayable) classes.push('unplayable');
   if (card.bonus) classes.push('bonus');
+  if (opts.starving) classes.push('starving');
+  if (opts.full) classes.push('card-full');
   return `
     <article class="${classes.join(' ')}" data-uid="${card.uid}" data-id="${card.id}"
              ${card.bonus ? `data-bonus="${card.bonus}"` : ''}>
       <div class="card-top">
-        <span>${TIER_LABEL[d.tier]}</span>
+        <span class="ct-tier">${TIER_LABEL[d.tier]}</span>
+        ${opts.selected ? '<span class="ct-active">ACTIVE</span>' : ''}
         <span class="card-pts">${TIERS[d.tier].points + (card.bonus || 0)}</span>
       </div>
       <div class="card-art"><img src="${d.img}" alt="${d.name}" loading="lazy" /></div>
@@ -74,7 +78,10 @@ function cardHTML(card, opts = {}) {
       <dl class="card-facts">
         <div><dt>Eats</dt><dd>${eats}</dd></div>
         <div><dt>Eaten by</dt><dd>${eatenBy}</dd></div>
+        ${opts.full ? `<div><dt>Fact</dt><dd>${d.skill}</dd></div>` : ''}
       </dl>
+      ${opts.full ? `<p class="card-note">${d.note}</p>` : ''}
+      ${opts.starving ? '<span class="card-warn">NO FOOD</span>' : ''}
     </article>`;
 }
 
@@ -86,14 +93,17 @@ function rowHTML(pi, tier) {
   const selectedCard = G.selected ? p.hand.find((c) => c.uid === G.selected) : null;
   const droppable = selectedCard && CARDS[selectedCard.id].tier === tier &&
     G.phase === 'grow' && G.activePlayer === pi && p.isHuman && canPlay(pi, selectedCard);
+  const selecting = G.selected && G.phase === 'grow' && G.activePlayer === pi && p.isHuman;
+  const blocked = selecting && !droppable;
   return `
-    <div class="row tier-${tier} ${droppable ? 'droppable' : ''}" data-tier="${tier}" data-p="${pi}">
+    <div class="row tier-${tier} ${droppable ? 'droppable' : ''} ${blocked ? 'row-blocked' : ''}" data-tier="${tier}" data-p="${pi}">
       <div class="row-label">
         <span class="rl-en">${t.en}</span>
-        <span class="rl-pts">${t.points} ${t.points === 1 ? 'point' : 'points'}</span>
+        <span class="rl-pts">${t.points} ${t.points === 1 ? 'point' : 'points'} each</span>
       </div>
       <div class="slots ${cards.length ? '' : 'empty'}">
-        ${cards.map((c) => cardHTML(c)).join('')}
+        ${cards.map((c) => cardHTML(c, { starving: G.phase === 'cascade' && !hasFood(pi, c) })).join('')}
+        ${Array.from({ length: Math.max(0, 2 - cards.length) }, () => '<span class="ghost-slot" aria-hidden="true"></span>').join('')}
       </div>
     </div>`;
 }
@@ -140,8 +150,10 @@ function boardHTML(pi) {
     <div class="board ${active ? 'is-active' : ''} ${keeper ? 'is-keeper' : ''}" data-p="${pi}">
       <div class="board-head">
         <span class="avatar">${p.avatar}</span>
-        <span class="pname">${p.name}</span>
+        <span class="pname">${p.name}${keeper ? '<svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4 3 5-6 5 6 4-3-2 11H5L3 8z" fill="currentColor"/></svg>' : ''}</span>
         <span class="keeper-badge">KEEPER</span>
+        ${['producer', 'primary', 'secondary', 'apex'].every((t) => p.board[t].length)
+          ? '<span class="chain-badge">FULL CHAIN +5</span>' : ''}
         <span class="pscore">${allBoardCards(pi).length} cards on the board</span>
       </div>
       <div class="rows">
@@ -182,8 +194,8 @@ function renderAll() {
   el.phaseChip.dataset.phase = G.phase;
   el.phaseAr.textContent = ph.ar;
   el.roundChip.textContent = G.finished ? 'GAME OVER' : `ROUND ${G.round} / ${ROUNDS}`;
-  el.deckCount.textContent = `${G.deck.length} cards`;
-  el.eventCount.textContent = `${G.eventDeck.length} events`;
+  el.deckCount.textContent = `ORGANISMS · ${G.deck.length}`;
+  el.eventCount.textContent = `EVENTS · ${G.eventDeck.length}`;
 
   // action button
   const p0 = G.players[0];
@@ -264,8 +276,8 @@ function showEventCard(ev) {
   el.eventMeta.textContent = `SHARED DECK · round ${G.round} of ${ROUNDS}`;
   el.eventOverlay.hidden = false;
   el.eventApply.disabled = false;
-  if (G.players[G.keeper].isBot) el.eventApply.textContent = 'The bot applies it...';
-  else el.eventApply.textContent = 'Apply the event';
+  if (G.players[G.keeper].isBot) el.eventApply.textContent = 'NEXT';
+  else el.eventApply.textContent = 'NEXT';
 }
 
 function hideEventCard() {
@@ -276,23 +288,29 @@ function hideEventCard() {
 function scoreHTML() {
   const s0 = computeScore(0);
   const s1 = computeScore(1);
-  const win = s0.total === s1.total ? (s0.count >= s1.count ? 0 : 1) : (s0.total > s1.total ? 0 : 1);
   const tie = s0.total === s1.total;
+  const win = tie ? (s0.count >= s1.count ? 0 : 1) : (s0.total > s1.total ? 0 : 1);
+  const thumbs = (cards) => cards.map((c) => {
+    const d = CARDS[c.id];
+    return `<span class="thumb tier-${d.tier}" title="${d.name} · ${TIERS[d.tier].points + (c.bonus || 0)} pts">
+      <img src="${d.img}" alt="${d.name}" loading="lazy" /><i>${TIERS[d.tier].points + (c.bonus || 0)}</i></span>`;
+  }).join('');
   const col = (s, isWin) => `
-    <div class="score-col ${isWin ? 'win' : ''}">
-      <div class="score-name">${s.avatar} ${s.name} ${isWin ? (tie ? '· tie' : '★') : ''}</div>
-      <div class="score-total">${s.total} <span>pts</span></div>
+    <div class="score-col ${isWin ? 'win' : 'lose'}">
+      <div class="win-badge">${tie ? 'TIE' : (isWin ? 'WINNER' : '&nbsp;')}</div>
+      <div class="score-name">${s.avatar} <b>${s.name}</b></div>
       <ul class="score-lines">
-        <li><span>Surviving creatures (${s.count})</span><b>${s.base}</b></li>
-        <li><span>Full chain +5</span><b>${s.chainBonus || 0}</b></li>
-        <li><span>Recycler +2</span><b>${s.recyclerBonus || 0}</b></li>
-        <li><span>Rows standing</span><b>${s.tiers} / 5</b></li>
+        <li><span>Surviving points <em>${s.count} creature${s.count === 1 ? '' : 's'}</em></span><b>${s.base}</b></li>
+        <li class="${s.chainBonus ? 'on' : ''}"><span>Full chain bonus</span><b>+${s.chainBonus || 0}</b></li>
+        <li class="${s.recyclerBonus ? 'on' : ''}"><span>Recycler bonus</span><b>+${s.recyclerBonus || 0}</b></li>
       </ul>
+      <div class="score-totalrow"><span>TOTAL</span><b class="score-total" data-value="${s.total}">${s.total}</b></div>
+      <div class="score-cards">${s.cards.length ? thumbs(s.cards) : '<span class="score-none">board empty</span>'}</div>
     </div>`;
   let lesson;
-  if (tie) lesson = 'A tie. The same event hit both boards, and the wider web was the one still standing.';
-  else if (s0.tiers === s1.tiers) lesson = 'The player with more creatures left kept standing. A wide web holds up better than a single chain.';
-  else lesson = 'The gap is in the rows still standing: a web keeps a player upright after the same event that took the other one down.';
+  if (tie) lesson = 'A tie. The same event hit both boards, and both webs held the same weight.';
+  else if (s0.tiers === s1.tiers) lesson = 'Same rows standing, more creatures left: the wider web won.';
+  else lesson = 'The gap is in the rows still standing. A web keeps a player upright after the same event that took the other one down.';
   return `
     <h2>Final score</h2>
     <p class="score-sub">6 rounds · the same events · two boards</p>
@@ -307,9 +325,61 @@ function scoreHTML() {
     </div>`;
 }
 
+/* ---- card inspector (click a card on the board) ---- */
+function showInspector(card, pi, dying) {
+  if (!el.inspector) return;
+  if (el.inspector.parentElement !== document.body) document.body.appendChild(el.inspector);
+  el.inspector.hidden = false;
+  el.inspector.className = 'inspector' + (dying ? ' is-dying' : '');
+  el.inspector.innerHTML = `
+    <div class="insp-head">${dying ? 'NO FOOD · DIES' : G.players[pi].name}</div>
+    ${dying ? '' : '<button class="insp-close" type="button" aria-label="Close">✕</button>'}
+    ${cardHTML(card, { full: true })}
+    ${dying ? '<span class="insp-x" aria-hidden="true"></span>' : ''}`;
+}
+function inspectCard(pi, uid) {
+  const card = allBoardCards(pi).find((c) => c.uid === uid);
+  if (!card) return;
+  if (G.inspect === uid) { clearInspector(); return; }
+  G.inspect = uid;
+  showInspector(card, pi, false);
+}
+function clearInspector() {
+  G.inspect = null;
+  if (!el.inspector) return;
+  el.inspector.hidden = true;
+  el.inspector.innerHTML = '';
+}
+function showDyingCard(pi, card) { showInspector(card, pi, true); }
+function clearDyingCard() { if (G.inspect) return; if (el.inspector) { el.inspector.hidden = true; el.inspector.innerHTML = ''; } }
+
+function countUp(node, target, dur = 850) {
+  if (!node) return;
+  const start = performance.now();
+  const step = (now) => {
+    const k = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - k, 3);
+    node.textContent = String(Math.round(target * eased));
+    if (k < 1) requestAnimationFrame(step);
+    else node.textContent = String(target);
+  };
+  requestAnimationFrame(step);
+}
+
 function showScore() {
   el.scoreCard.innerHTML = scoreHTML();
   el.scoreOverlay.hidden = false;
+  $$('.score-total').forEach((node) => {
+    const target = Number(node.dataset.value || 0);
+    node.innerHTML = '';
+    const num = document.createElement('span');
+    num.className = 'score-num';
+    const unit = document.createElement('span');
+    unit.className = 'score-unit';
+    unit.textContent = ' pts';
+    node.append(num, unit);
+    countUp(num, target);
+  });
   $('#againBtn').addEventListener('click', () => {
     el.scoreOverlay.hidden = true;
     startGame(G.mode);
@@ -323,6 +393,16 @@ function showScore() {
   logLine(`<b>Final score:</b> ${s0.name} ${s0.total} — ${s1.name} ${s1.total}`, 'good');
 }
 
+/* ============ start screen hero cards ============ */
+function renderHeroCards() {
+  const art = $('#startArt');
+  if (!art) return;
+  art.innerHTML = ['grass', 'gazelle', 'lion']
+    .map((id) => `<div class="fan-card">${cardHTML({ uid: 'hero-' + id, id, bonus: 0 })}</div>`)
+    .join('');
+}
+renderHeroCards();
+
 /* ============ events and interaction ============ */
 document.addEventListener('click', (e) => {
   const cardEl = e.target.closest('.hand .card');
@@ -330,6 +410,12 @@ document.addEventListener('click', (e) => {
     selectCard(cardEl.dataset.uid);
     return;
   }
+  const boardCardEl = e.target.closest('.board .slots .card');
+  if (boardCardEl && !G.selected) {
+    inspectCard(Number(boardCardEl.closest('.row').dataset.p), boardCardEl.dataset.uid);
+    return;
+  }
+  if (e.target.closest('.inspector')) { clearInspector(); return; }
   const rowEl = e.target.closest('.row');
   if (rowEl) {
     tryPlace(Number(rowEl.dataset.p), rowEl.dataset.tier);

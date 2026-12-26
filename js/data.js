@@ -164,9 +164,9 @@ const EVENTS = [
     id: 'rains',
     icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 26h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 8 8 0 0 0-1 16z" fill="currentColor" opacity=".85"/><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M17 32l-2 6"/><path d="M25 32l-2 6"/><path d="M33 32l-2 6"/></g></svg>`,
     name: 'First rains', emoji: '🌧️',
-    rule: 'The water arrives: every producer gets +1 point, and every primary consumer gets +1 point.',
-    why: 'Rain brings the grass back, so the plants grow and the animals that eat them grow with them.',
-    effect: { bonus: { producer: 1, primary: 1 } },
+    rule: 'The rains come: each player adds one producer from the deck straight into their web.',
+    why: 'Rain brings the grass back. The bottom row grows for both players, so a board that lost its plants gets food again.',
+    effect: { addProducer: 1 },
   },
   {
     id: 'wildfire',

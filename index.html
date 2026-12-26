@@ -40,6 +40,7 @@
     <section class="board" data-p="0" id="board0" aria-label="Your board"></section>
 
     <aside class="center">
+      <div class="inspector" id="inspector" hidden></div>
       <div class="deck-row">
         <button class="deck deck-main" id="deckMain" type="button">
           <span class="deck-top">SAVANNA WEB</span>
@@ -67,19 +68,17 @@
 <!-- Start screen -->
 <div class="overlay start-screen" id="startScreen">
   <div class="start-card">
-    <div class="start-eyebrow">SAVANNA WEB</div>
-    <h1>Build a food web that holds</h1>
-    <p class="start-lead">A card game about the savanna food web. Six rounds, one weather event every round, and any creature that cannot find its food dies — and its death keeps climbing upward.</p>
-    <ul class="start-points">
-      <li><b>4 cards</b> in your hand and a board in front of you.</li>
-      <li><b>5 rows:</b> producers → primary consumers → secondary consumers → apex predators → scavengers &amp; decomposers.</li>
-      <li><b>The weather</b> turns the table over. Whoever holds a web, not a single chain, is still standing.</li>
-    </ul>
-    <div class="start-actions">
-      <button class="primary-btn" data-mode="bot" type="button">Play against the bot</button>
-      <button class="secondary-btn" data-mode="duo" type="button">Two players, one device</button>
+    <div class="start-copy">
+      <div class="start-eyebrow">A CARD GAME OF THE SAVANNA</div>
+      <h1>SAVANNA<span>WEB</span></h1>
+      <p class="start-lead">Build a food web that survives six rounds of weather.</p>
+      <div class="start-actions">
+        <button class="primary-btn" data-mode="bot" type="button">Play</button>
+        <button class="secondary-btn" data-mode="duo" type="button">Two players, one device</button>
+      </div>
+      <button class="link-btn" id="startRules" type="button">How to play</button>
     </div>
-    <button class="link-btn" id="startRules" type="button">How do we play? Read the rules</button>
+    <div class="start-art" id="startArt" aria-hidden="true"></div>
   </div>
 </div>
 
@@ -93,7 +92,7 @@
     <div class="event-why"><span>Why it matters</span><p id="eventWhy"></p></div>
     <div class="event-foot">
       <span id="eventMeta">SHARED DECK · round 1 of 6</span>
-      <button class="primary-btn small" id="eventApply" type="button">Apply the event</button>
+      <button class="primary-btn small" id="eventApply" type="button">NEXT</button>
     </div>
   </div>
 </div>
