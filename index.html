@@ -1,190 +1,295 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>
-  /* test-only: ?noanim=1 freezes animations so static screenshots show final states */
-  if (location.search.indexOf('noanim') > -1) {
-    window.__noanim = true;
-    document.write('<style>*,*::before,*::after{animation:none!important;transition:none!important}</style>');
-  }
-</script>
-<title>Savanna Web — a food web card game</title>
-<meta name="description" content="A card game about the savanna food web: two boards, one weather deck, six rounds. Build a web, not a single chain.">
-<meta name="theme-color" content="#EFE3C9">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233C6B3C'/%3E%3Ccircle cx='50' cy='34' r='13' fill='%23E9C173'/%3E%3Cpath d='M50 78V46' stroke='%23F3E9D6' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M26 46c8-10 40-10 48 0' stroke='%23F3E9D6' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>SAVANNA WEB — the savanna food web card game</title>
+<meta name="description" content="A card game about the savanna food web: each player builds a feeding web on their board while the weather tries to break it. Whoever built a web, not a single chain, is still standing at the end." />
+<meta name="theme-color" content="#F2EAD6" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/art.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232F6B3C'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle'%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E" />
 </head>
-<body data-screen="start" data-show="0" data-phase="grow">
-<div class="grain" aria-hidden="true"></div>
-<div class="sky" aria-hidden="true"></div>
+<body>
+<div class="app">
 
-<header class="hud" id="hud">
-  <div class="brand">
-    <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 40 40"><circle cx="20" cy="13" r="6.4" fill="#E4B45E"/><path d="M20 34V19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M8 19c3.4-5.6 20.6-5.6 24 0" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M4 37c5-3.4 9 3.4 14 0s9 3.4 14 0 9 3.4 14 0" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".5"/></svg>
-    </span>
-    <span class="brand-text">
-      <span class="brand-name">Savanna Web</span>
-      <span class="brand-sub">Food web card game</span>
-    </span>
-  </div>
-
-  <div class="phasebar" id="phasebar" aria-label="Round phases">
-    <span class="ph" data-ph="grow"><i></i><span>Grow</span></span>
-    <span class="ph" data-ph="weather"><i></i><span>Weather</span></span>
-    <span class="ph" data-ph="cascade"><i></i><span>Cascade</span></span>
-  </div>
-
-  <div class="hud-right">
-    <div class="round-pill"><span>Round</span><b id="roundNum">1</b><em>/ 6</em></div>
-    <button class="icon-btn" id="rulesBtn" type="button" aria-label="How to play">?</button>
-  </div>
-</header>
-
-<nav class="bgtabs" id="bgtabs" aria-label="Switch board">
-  <button class="bgtab is-on" data-board="0" type="button"><span class="tab-name">Your board</span><span class="tab-count">0 · 0 pts</span></button>
-  <button class="bgtab" data-board="1" type="button"><span class="tab-name">Rival</span><span class="tab-count">0 · 0 pts</span></button>
-</nav>
-
-<main class="table">
-  <section class="board" id="board0" data-pi="0" aria-label="Your board"></section>
-  <aside class="center" id="center" aria-label="Decks"></aside>
-  <section class="board" id="board1" data-pi="1" aria-label="Rival board"></section>
-</main>
-
-<section class="dock" id="dock">
-  <div class="dock-head">
-    <div class="dock-title">
-      <b id="dockTitle">Your hand</b>
-      <span id="dockSub"></span>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">SAVANNA WEB</span>
+      <span class="brand-sub">the savanna food web game</span>
     </div>
-    <p class="dock-hint" id="dockHint">Pick a card, then tap its row</p>
-    <button class="btn btn-primary" id="actionBtn" type="button" data-act="none">Start</button>
-  </div>
-  <div class="hand" id="hand"></div>
-</section>
-
-<div class="toasts" id="toasts" aria-live="polite"></div>
-
-<!-- ============ start ============ -->
-<div class="overlay overlay--start" id="startScreen">
-  <div class="start-wrap">
-    <div class="start-hero" aria-hidden="true">
-      <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax meet">
-        <circle cx="612" cy="96" r="74" fill="#EFC87B" opacity=".85"/>
-        <circle cx="612" cy="96" r="104" fill="#EFC87B" opacity=".18"/>
-        <path d="M0 214c130-34 216 10 336-4s244-48 464-18v108H0z" fill="#DCC9A0"/>
-        <path d="M0 246c160-24 246 16 386 4s252-34 414-12v62H0z" fill="#C8AF7E"/>
-        <g fill="#3E3423" opacity=".9">
-          <path d="M168 258v-96" stroke="#3E3423" stroke-width="8" stroke-linecap="round"/>
-          <path d="M168 176l-30-24M168 190l34-28" stroke="#3E3423" stroke-width="6" stroke-linecap="round"/>
-          <ellipse cx="168" cy="150" rx="86" ry="22"/>
-          <ellipse cx="118" cy="160" rx="40" ry="14"/>
-          <ellipse cx="218" cy="160" rx="40" ry="14"/>
-        </g>
-        <g fill="#3E3423" opacity=".45">
-          <path d="M668 252v-58" stroke="#3E3423" stroke-width="4" stroke-linecap="round"/>
-          <ellipse cx="668" cy="188" rx="40" ry="11"/>
-        </g>
-        <g stroke="#3E3423" stroke-width="1.8" fill="none" opacity=".35" stroke-linecap="round">
-          <path d="M410 58c9-7 16-7 23 0"/><path d="M438 70c7-5 12-5 17 0"/><path d="M386 78c6-5 11-5 15 0"/>
-        </g>
-      </svg>
-      <span class="hero-tag">A card game about the food web</span>
-      <div class="hero-fan" aria-hidden="true">
-        <figure class="hf hf--a"><img src="img/acacia.jpg" alt=""><b>Acacia</b><i>Producer</i></figure>
-        <figure class="hf hf--b"><img src="img/gazelle.jpg" alt=""><b>Gazelle</b><i>Primary</i></figure>
-        <figure class="hf hf--c"><img src="img/lion.jpg" alt=""><b>Lion</b><i>Apex</i></figure>
-      </div>
+    <div class="phase-wrap">
+      <span class="phase-chip" id="phaseChip" data-phase="grow">GROW</span>
+      <span class="phase-ar" id="phaseAr">Grow</span>
     </div>
+    <div class="topbar-right">
+      <span class="round-chip" id="roundChip">ROUND 1 / 6</span>
+      <button class="ghost-btn" id="rulesBtn" type="button" aria-label="Rules">RULES</button>
+      <button class="ghost-btn icon" id="settingsBtn" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></button>
+      <button class="ghost-btn icon" id="restartBtn" type="button" title="New game" aria-label="New game">↺</button>
+    </div>
+  </header>
 
-    <div class="start-body">
-      <h1 class="start-title">Savanna <em>Web</em></h1>
-      <p class="start-lead">Two players, one plain. Build a web of plants and animals while the weather tries to break it. Anything that cannot find its food dies, and the death climbs upward.</p>
+  <nav class="mtabs" id="mobileTabs" aria-label="Switch board">
+    <button class="mtab" data-board="0" type="button">YOUR BOARD</button>
+    <button class="mtab" data-board="1" type="button">OPPONENT</button>
+  </nav>
 
-      <div class="start-steps">
-        <div class="step"><b>1</b><span>Grow</span><i>Play two cards</i></div>
-        <div class="step"><b>2</b><span>Weather</span><i>The keeper flips an event</i></div>
-        <div class="step"><b>3</b><span>Cascade</span><i>No food, no life</i></div>
+  <main class="table" id="table">
+    <section class="board" data-p="0" id="board0" aria-label="Your board"></section>
+
+    <aside class="center">
+      <div class="inspector" id="inspector" hidden></div>
+      <div class="deck-row">
+        <button class="deck deck-main" id="deckMain" type="button">
+          <span class="deck-top">SAVANNA WEB</span>
+          <span class="deck-sub" id="deckCount">30 cards</span>
+        </button>
+        <button class="deck deck-event" id="deckEvent" type="button">
+          <span class="deck-top">EVENT DECK</span>
+          <span class="deck-sub" id="eventCount">8 events</span>
+        </button>
       </div>
+      <button class="cta" id="actionBtn" type="button">Start the round</button>
+      <div class="turn-info" id="turnInfo"></div>
+    </aside>
 
+    <section class="board" data-p="1" id="board1" aria-label="Opponent board"></section>
+  </main>
+
+  <footer class="logbar">
+    <div class="log-title">ROUND LOG</div>
+    <div class="log-scroll" id="log"></div>
+  </footer>
+
+</div>
+
+<!-- Start screen -->
+<div class="overlay start-screen" id="startScreen">
+  <div class="start-card">
+    <div class="start-copy">
+      <div class="plaque">
+        <div class="start-eyebrow">A CARD GAME OF THE SAVANNA</div>
+        <h1>SAVANNA<span>WEB</span></h1>
+      </div>
+      <p class="start-lead">Build a food web that survives six rounds of weather.</p>
       <div class="start-actions">
-        <button class="btn btn-primary btn-lg" data-mode="bot" type="button">Play against the rival</button>
-        <button class="btn btn-ghost btn-lg" data-mode="duo" type="button">Two players, one device</button>
+        <button class="primary-btn menu-btn" id="playBtn" data-mode="bot" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12z" fill="currentColor"/></svg>Play</button>
+        <button class="secondary-btn menu-btn" id="menuHowto" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 5.6C4 4.7 4.7 4 5.6 4H11v16H5.6A1.6 1.6 0 0 1 4 18.4zM13 4h5.4c.9 0 1.6.7 1.6 1.6v12.8c0 .9-.7 1.6-1.6 1.6H13z"/></svg>How to Play</button>
+        <button class="secondary-btn menu-btn" id="menuLibrary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="3" y="7" width="10" height="13" rx="2"/><rect x="11" y="4" width="10" height="13" rx="2" opacity=".75"/></svg>Cards Library</button>
+        <button class="secondary-btn menu-btn" id="menuSettings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>Settings</button>
       </div>
-      <button class="link" id="startRules" type="button">How to play</button>
+    </div>
+    <div class="start-art" id="startArt" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- Event card -->
+<div class="overlay" id="eventOverlay" hidden>
+  <div class="event-card" id="eventCard">
+    <div class="event-head"><span>EVENT</span><span>WEATHER</span></div>
+    <div class="event-emoji" id="eventEmoji">🔥</div>
+    <h2 id="eventTitle">Wildfire</h2>
+    <p class="event-rule" id="eventRule"></p>
+    <div class="event-why"><span>Why it matters</span><p id="eventWhy"></p></div>
+    <div class="event-foot">
+      <span id="eventMeta">SHARED DECK · round 1 of 6</span>
+      <button class="primary-btn small" id="eventApply" type="button">NEXT</button>
     </div>
   </div>
 </div>
 
-<!-- ============ rules ============ -->
-<div class="overlay" id="rulesOverlay" hidden>
-  <div class="sheet sheet--rules">
-    <header class="sheet-head">
-      <h2>How to play</h2>
-      <button class="icon-btn" id="rulesClose" type="button" aria-label="Close">✕</button>
-    </header>
-    <div class="sheet-body">
-      <h3>The table</h3>
-      <p>Two players facing each other, each with a board. Each player holds <b>4 cards</b>; the rest of the deck sits in the middle. One player is the <b>keeper</b> and flips the event card every round.</p>
-
-      <h3>The five rows</h3>
-      <ol class="tier-list">
-        <li><i style="background:#7C2438"></i><b>Apex predators</b><span>lion, leopard</span><em>4 points</em></li>
-        <li><i style="background:#B65B2B"></i><b>Secondary consumers</b><span>hyena, baboon, cheetah, wild dog</span><em>3 points</em></li>
-        <li><i style="background:#A87A22"></i><b>Primary consumers</b><span>gazelle, zebra</span><em>2 points</em></li>
-        <li><i style="background:#3C6B3C"></i><b>Producers</b><span>red oat grass, forbs, shrub, acacia, marula</span><em>1 point</em></li>
-        <li><i style="background:#544F7A"></i><b>Scavengers &amp; decomposers</b><span>vulture, termite</span><em>1 point</em></li>
-      </ol>
-      <p>Every card prints what it eats, what eats it, and what it scores.</p>
-
-      <h3>One round, four steps</h3>
-      <ol class="rules-steps">
-        <li><b>Grow.</b> Each player plays two cards from their hand. A producer goes down straight away. Any other creature only comes down if its food is already on that player's board.</li>
-        <li><b>Weather.</b> The keeper flips an event card and it hits both boards at once.</li>
-        <li><b>Cascade.</b> Any creature with no food left on its board dies, and the death climbs upward: the grass goes, the zebra starves, the cheetah starves, the lion starves.</li>
-        <li><b>Draw.</b> Each player draws one card and the next round begins.</li>
-      </ol>
-
-      <h3>Score, after six rounds</h3>
-      <ul class="rules-score">
-        <li>The points of every card still standing on your board.</li>
-        <li><b>+5</b> if a full chain is still standing: producer, primary, secondary and apex.</li>
-        <li><b>+2</b> for keeping a recycler: a vulture or a termite.</li>
-      </ul>
-
-      <h3>The idea</h3>
-      <p>The same event hits both players. The one who built a web, with more than one plant and more than one animal eating the same thing, is still standing at the end. The one who built a single chain loses it all on the first blow.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ============ event ============ -->
-<div class="overlay overlay--event" id="eventOverlay" hidden>
-  <div class="event-card" id="eventCard"></div>
-</div>
-
-<!-- ============ score ============ -->
-<div class="overlay overlay--score" id="scoreOverlay" hidden>
+<!-- Score -->
+<div class="overlay" id="scoreOverlay" hidden>
   <div class="score-card" id="scoreCard"></div>
 </div>
 
-<!-- ============ card detail ============ -->
-<div class="overlay overlay--card" id="cardOverlay" hidden>
-  <div class="sheet sheet--card">
-    <button class="icon-btn sheet-x" id="cardClose" type="button" aria-label="Close">✕</button>
-    <div id="cardBody"></div>
+<!-- Rules -->
+<div class="overlay" id="rulesOverlay" hidden>
+  <div class="rules-card">
+    <div class="rules-head">
+      <h2>SAVANNA WEB — rules</h2>
+      <button class="ghost-btn icon" id="rulesClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="rules-body">
+      <h3>Setup</h3>
+      <p>Two players facing each other, each with their own board. Each player holds 4 cards, the rest form one shared deck in the middle. One of them is the keeper, and the keeper flips the event card every round.</p>
+
+      <h3>The board</h3>
+      <p>Five rows, from the bottom up:</p>
+      <ol class="tier-list">
+        <li><b>Producers</b> — red oat grass, acacia, shrub, marula <span>1 point</span></li>
+        <li><b>Primary Consumers</b> — gazelle, zebra <span>2 points</span></li>
+        <li><b>Secondary Consumers</b> — baboon, hyena, wild dog <span>3 points</span></li>
+        <li><b>Apex Predators</b> — cheetah, lion <span>4 points</span></li>
+        <li><b>Scavengers &amp; Decomposers</b> — vulture, termite <span>2 points</span></li>
+      </ol>
+      <p>Every card shows what it eats, who eats it, and its points.</p>
+
+      <h3>A round</h3>
+      <ol class="rules-steps">
+        <li><b>Grow:</b> each player plays two cards from their hand. A producer goes straight into the first row. Any other creature can only come down if its food is already on that player's board.</li>
+        <li><b>Weather:</b> the keeper flips an event card and it hits both boards.</li>
+        <li><b>Cascade:</b> any creature with no food on its board dies and leaves the board, and the death climbs upward: the grass goes → the zebra starves → the cheetah starves → the lion starves.</li>
+        <li>Each player draws one card from the deck.</li>
+      </ol>
+      <p>Scavengers (vulture, termite) are the exception: they eat carrion and remains, so they never starve.</p>
+
+      <h3>Score (after 6 rounds)</h3>
+      <ul class="rules-score">
+        <li>The points of every creature still standing.</li>
+        <li><b>+5</b> for a full chain still standing (producer → primary → secondary → apex).</li>
+        <li><b>+2</b> for a recycler on the board.</li>
+      </ul>
+
+      <h3>The idea</h3>
+      <p>The same event hits both players. The one who built a web — more than one plant, more than one animal eating the same thing — is still standing. The one who built a single chain loses it all on the first blow.</p>
+    </div>
   </div>
 </div>
+
+<!-- How to Play -->
+<div class="overlay" id="howtoOverlay" hidden>
+  <div class="paper-panel">
+    <div class="panel-head">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M4 5.6C4 4.7 4.7 4 5.6 4H11v16H5.6A1.6 1.6 0 0 1 4 18.4zM13 4h5.4c.9 0 1.6.7 1.6 1.6v12.8c0 .9-.7 1.6-1.6 1.6H13z"/></svg>
+      <h2>How to Play</h2>
+      <button class="ghost-btn icon panel-close" data-close="howtoOverlay" type="button" aria-label="Close">&#10005;</button>
+    </div>
+    <ol class="howto-steps">
+      <li>
+        <span class="step-num">1</span>
+        <div class="step-body">
+          <h3>Build a Food Web</h3>
+          <p>Arrange cards into a food web (producer &rarr; consumer &rarr; apex).</p>
+          <div class="step-chain">
+            <img src="img/grass.jpg" alt="Producer" /><span class="arrow">&rarr;</span>
+            <img src="img/gazelle.jpg" alt="Primary consumer" /><span class="arrow">&rarr;</span>
+            <img src="img/lion.jpg" alt="Apex predator" />
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <div class="step-body">
+          <h3>Survive the Rounds</h3>
+          <p>Face 6 rounds of weather events that can help or harm your web.</p>
+          <div class="step-icons" id="stepIcons"></div>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <div class="step-body">
+          <h3>Score Points</h3>
+          <p>Keep your organisms alive, use the chain and recycler bonuses, and get the highest score!</p>
+        </div>
+      </li>
+    </ol>
+    <div class="panel-foot">
+      <button class="secondary-btn" id="howtoFullRules" type="button">Full rules</button>
+      <button class="primary-btn" data-close="howtoOverlay" type="button">Got it</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cards Library -->
+<div class="overlay" id="libraryOverlay" hidden>
+  <div class="paper-panel">
+    <div class="panel-head">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><rect x="3" y="7" width="10" height="13" rx="2"/><rect x="11" y="4" width="10" height="13" rx="2" opacity=".75"/></svg>
+      <h2>Cards Library</h2>
+      <button class="ghost-btn icon panel-close" data-close="libraryOverlay" type="button" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="lib-tabs" id="libTabs">
+      <button class="lib-tab is-on" data-tier="all" type="button">All</button>
+      <button class="lib-tab" data-tier="producer" type="button">Producers</button>
+      <button class="lib-tab" data-tier="primary" type="button">Primary</button>
+      <button class="lib-tab" data-tier="secondary" type="button">Secondary</button>
+      <button class="lib-tab" data-tier="apex" type="button">Apex</button>
+      <button class="lib-tab" data-tier="recycler" type="button">Recyclers</button>
+    </div>
+    <div class="lib-grid" id="libGrid"></div>
+  </div>
+</div>
+
+<!-- Card details -->
+<div class="overlay" id="detailsOverlay" hidden>
+  <div class="paper-panel details-panel">
+    <button class="ghost-btn icon panel-close details-close" data-close="detailsOverlay" type="button" aria-label="Close">&#10005;</button>
+    <div class="details-card" id="detailsCard"></div>
+    <div class="details-info">
+      <h2>Card Details</h2>
+      <dl id="detailsList"></dl>
+    </div>
+  </div>
+</div>
+
+<!-- Event deck -->
+<div class="overlay" id="eventDeckOverlay" hidden>
+  <div class="wood-panel">
+    <div class="panel-head">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M3 8l9-5 9 5-9 5-9-5zm0 4l9 5 9-5v5l-9 5-9-5v-5z"/></svg>
+      <h2>Event Deck</h2>
+      <button class="ghost-btn icon panel-close" data-close="eventDeckOverlay" type="button" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="ev-fan" id="evFan"></div>
+    <div class="panel-foot">
+      <button class="secondary-btn" id="evDraw" type="button">Draw Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- Settings -->
+<div class="overlay" id="settingsOverlay" hidden>
+  <div class="paper-panel settings-panel">
+    <div class="panel-head">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+      <h2>Settings</h2>
+      <button class="ghost-btn icon panel-close" data-close="settingsOverlay" type="button" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="set-list">
+      <div class="set-row">
+        <span class="set-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M9 18a3 3 0 1 1-2-2.8V6l11-2v11.2a3 3 0 1 1-2-2.8V7.4L9 8.7z"/></svg></span>
+        <span class="set-label">Music</span>
+        <span class="set-ctl"><button class="switch" id="setMusic" type="button" role="switch" aria-checked="false" aria-label="Music"></button></span>
+      </div>
+      <div class="set-row">
+        <span class="set-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="set-label">Sound Effects</span>
+        <span class="set-ctl"><button class="switch" id="setSfx" type="button" role="switch" aria-checked="true" aria-label="Sound Effects"></button></span>
+      </div>
+      <div class="set-row">
+        <span class="set-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
+        <span class="set-label">Language</span>
+        <span class="set-ctl"><select class="set-select" id="setLang"><option>English</option></select></span>
+      </div>
+      <div class="set-row">
+        <span class="set-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 7h10a4 4 0 0 1 0 8h-1l-2 4h-2l1-4h-2l-2 4H7l1-4H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/></svg></span>
+        <span class="set-label">Game Mode</span>
+        <span class="set-ctl">
+          <select class="set-select" id="setMode">
+            <option value="bot">Play against the rival</option>
+            <option value="duo">Two players, one device</option>
+          </select>
+        </span>
+      </div>
+      <div class="set-row">
+        <span class="set-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 1 2.3 5.6"/><path d="M4 19v-5h5"/></svg></span>
+        <span class="set-label">New Game</span>
+        <span class="set-ctl"><button class="secondary-btn set-btn" id="setNewGame" type="button">Restart</button></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
 
 <script src="js/data.js"></script>
 <script src="js/game.js"></script>
 <script src="js/ui.js"></script>
-
+<script src="js/screens.js"></script>
 </body>
 </html>
