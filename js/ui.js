@@ -272,6 +272,17 @@ function clearLog() {
 }
 
 function toast(msg, kind = '') {
+  // on a phone the message goes into the round log, so it never covers a tab, card or button
+  if (window.innerWidth <= 720 && el.log) {
+    const line = document.createElement('div');
+    line.className = 'log-line toast-line ' + (kind || 'good');
+    line.textContent = msg;
+    el.log.querySelectorAll('.toast-line').forEach((n) => n.remove());
+    el.log.insertBefore(line, el.log.firstChild);
+    el.log.scrollLeft = 0;
+    setTimeout(() => line.remove(), 2600);
+    return;
+  }
   const t = document.createElement('div');
   while (el.toasts.firstChild) el.toasts.removeChild(el.toasts.firstChild);
   t.className = 'toast ' + kind;

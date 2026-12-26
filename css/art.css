@@ -1116,3 +1116,7 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
   .hand .card.unplayable .ct-tier{visibility:hidden}
   .hand .card.unplayable::after{left:6px; top:5px; bottom:auto; right:auto; font-size:8.5px; padding:2px 5px; border-radius:6px}
 }
+
+/* the mobile alert line lives in the round log, in reserved space */
+.log-line.toast-line{color:#F3D98F; font-weight:700}
+.log-line.toast-line.bad{color:#FFC9B0}
