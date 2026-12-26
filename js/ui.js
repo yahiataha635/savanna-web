@@ -188,7 +188,7 @@ function syncMobileView() {
 /* mobile: never leave the player's hand cut off below the board scroll */
 function keepHandOnScreen() {
   if (window.innerWidth > 720) return;
-  const table = $id('table');
+  const table = document.getElementById('table');
   const hand = el.board0 && el.board0.querySelector('.hand-wrap');
   if (!table || !hand) return;
   const tr = table.getBoundingClientRect();
