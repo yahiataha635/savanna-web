@@ -310,12 +310,13 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
   }
   .start-screen{
     background-image:
-      linear-gradient(180deg, rgba(14,7,2,.88) 0%, rgba(14,7,2,.62) 38%, rgba(12,6,2,.42) 68%, rgba(12,6,2,.55) 100%),
+      linear-gradient(180deg, rgba(20,10,4,.62) 0%, rgba(16,8,3,.34) 30%, rgba(14,7,2,.42) 62%, rgba(10,5,2,.72) 100%),
       url("../img/bg-savanna-m.webp");
     background-size:cover, cover;
-    background-position:center, center bottom;
+    background-position:center, center center;
+    justify-content:center; align-content:center;
   }
-  .start-card{grid-template-columns:1fr; text-align:center}
+  .start-card{grid-template-columns:1fr; text-align:center; margin-block:auto}
   .plaque{margin-inline:auto}
   .start-lead{margin-inline:auto}
   .start-actions{justify-content:center}
@@ -866,3 +867,73 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
   .wood-panel .panel-foot{background:rgba(16,8,2,.35)}
   .ev-fan{justify-content:flex-start}
 }
+
+/* ================= cards library: catalog layout ================= */
+.lib-panel{
+  width:min(1180px,96vw); max-height:92vh;
+  display:flex; flex-direction:column; overflow:hidden;
+  padding:0 0 0;
+}
+.lib-panel .panel-head{flex:0 0 auto; margin:0 0 12px}
+.lib-panel .lib-tabs{
+  flex:0 0 auto; flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden;
+  -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  padding:0 20px 14px; gap:8px;
+}
+.lib-panel .lib-tabs::-webkit-scrollbar{display:none}
+.lib-panel .lib-tab{flex:0 0 auto; white-space:nowrap; font-size:12.5px; padding:7px 16px}
+.lib-panel .lib-grid{
+  flex:1 1 auto; overflow-y:auto; align-content:start;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px; padding:0 20px 24px;
+}
+.lib-item{align-self:stretch}
+.lib-item .card{
+  display:flex; flex-direction:column; height:100%;
+  padding:0; overflow:hidden; border-radius:14px;
+}
+.lib-item .card-top{border-radius:0; padding:9px 13px; min-height:36px}
+.lib-item .ct-tier{font-size:11.5px; letter-spacing:.1em}
+.lib-item .card-pts{width:24px; height:24px; font-size:12.5px}
+.lib-item .card-art{
+  width:auto; margin:0; padding:0; border:0; box-shadow:none; border-radius:0;
+  aspect-ratio:4/3; overflow:hidden; background:#1b1208;
+}
+.lib-item .card-art img{width:100%; height:100%; object-fit:cover; border-radius:0; display:block}
+.lib-item .card-name{margin:13px 15px 3px; font-size:17.5px; line-height:1.15}
+.lib-item .card-sci{margin:0 15px 11px; font-size:12px; font-style:italic; color:#7A6034}
+.lib-item .card-facts{
+  margin:0 15px 15px; padding-top:10px; display:block;
+  border-top:1px solid rgba(122,90,38,.28); font-size:12.5px; line-height:1.5;
+}
+.lib-item .card-facts > div{display:block; margin:0 0 6px}
+.lib-item .card-facts > div:last-child{margin-bottom:0}
+.lib-item .card-facts dt{
+  display:inline; float:none; width:auto; margin:0 .35em 0 0; padding:0;
+  font-size:11.5px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:#8A6516;
+}
+.lib-item .card-facts dd{display:inline; margin:0; color:#2C2418}
+.lib-item .card-note{display:none}
+.lib-item .card-warn{display:none}
+
+@media (max-width:980px){
+  .lib-panel .lib-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:0 16px 22px}
+  .lib-panel{width:100%; max-height:100%}
+}
+@media (max-width:720px){
+  .lib-panel{height:100%; max-height:100%; border-radius:0; border-width:0}
+  .lib-panel .panel-head{margin-bottom:8px}
+  .lib-panel .lib-tabs{padding:0 12px 10px; gap:6px}
+  .lib-panel .lib-tab{font-size:11.5px; padding:6px 12px}
+  .lib-panel .lib-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:0 12px 20px}
+  .lib-item .card-name{font-size:15px; margin:11px 11px 2px}
+  .lib-item .card-sci{font-size:10.5px; margin:0 11px 9px}
+  .lib-item .card-facts{font-size:11.5px; margin:0 11px 12px; padding-top:8px}
+  .lib-item .card-facts dt{font-size:10.5px}
+  .lib-item .card-top{padding:7px 10px; min-height:32px}
+  .lib-item .ct-tier{font-size:10px}
+  .lib-item .card-pts{width:21px; height:21px; font-size:11px}
+}
+.lib-panel .panel-head{padding:15px 22px}
+.lib-panel .panel-head h2{font-size:21px; letter-spacing:.05em}
+@media (max-width:720px){.lib-panel .panel-head{padding:13px 14px}.lib-panel .panel-head h2{font-size:17px}}
