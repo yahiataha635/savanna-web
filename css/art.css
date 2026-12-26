@@ -310,10 +310,10 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
   }
   .start-screen{
     background-image:
-      linear-gradient(180deg, rgba(14,7,2,.86) 0%, rgba(14,7,2,.72) 45%, rgba(14,7,2,.92) 100%),
+      linear-gradient(180deg, rgba(14,7,2,.88) 0%, rgba(14,7,2,.62) 38%, rgba(12,6,2,.42) 68%, rgba(12,6,2,.55) 100%),
       url("../img/bg-savanna-m.webp");
     background-size:cover, cover;
-    background-position:center, center top;
+    background-position:center, center bottom;
   }
   .start-card{grid-template-columns:1fr; text-align:center}
   .plaque{margin-inline:auto}
@@ -540,11 +540,11 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
   .deck-sub{font-size:9px}
   .board .rows{padding-bottom:6px}
   .paper-panel,.wood-panel{max-height:92vh; width:100%}
-  .lib-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:8px; padding:0 12px}
+  .lib-grid{grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:9px}
   .lib-tabs{padding:0 12px 11px; gap:5px}
   .lib-tab{font-size:11px; padding:5px 10px}
   .details-panel{grid-template-columns:1fr; gap:14px; padding:16px}
-  .details-card{max-width:190px; margin:0 auto}
+  .details-card{max-width:232px; margin:0 auto 6px; width:100%}
   .howto-steps{padding:0 12px}
   .ev-fan{gap:8px; padding:14px 12px 4px}
   .ev-card{width:112px}
@@ -828,4 +828,41 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
 .ghost-btn{background-color:transparent}
 @media (max-width:1080px){
   .center{background-color:#2B1809; background-image:linear-gradient(180deg,#3A2412,#201005); border:1px solid rgba(232,190,85,.45); box-shadow:0 -8px 24px -12px rgba(0,0,0,.9)}
+}
+
+/* ---- score lines: readable on leather ---- */
+.score-lines{color:#F3E6C8}
+.score-lines li b{color:#FFF4D4}
+.score-lines li em{color:#E2C079}
+.score-sub{color:rgba(244,230,198,.78)}
+
+/* ---- mobile: every modal fills the screen, the content scrolls inside ---- */
+@media (max-width:720px){
+  .overlay{padding:0; place-items:stretch; align-items:stretch}
+  .paper-panel,.wood-panel{
+    width:100%; height:100%; max-height:100%;
+    border-radius:0; border-width:0;
+    display:flex; flex-direction:column;
+    overflow:hidden;
+    padding-bottom:0;
+  }
+  .panel-head{border-radius:0; flex:0 0 auto; margin-bottom:10px}
+  .lib-tabs{
+    flex:0 0 auto; flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden;
+    -webkit-overflow-scrolling:touch; padding:0 12px 10px; gap:8px;
+    scrollbar-width:none;
+  }
+  .lib-tabs::-webkit-scrollbar{display:none}
+  .lib-tab{flex:0 0 auto; white-space:nowrap}
+  .lib-grid{flex:1 1 auto; overflow-y:auto; align-content:start; padding:0 12px 22px}
+  .howto-steps,.set-list,.ev-fan{flex:1 1 auto; overflow-y:auto; padding-bottom:22px}
+  .panel-foot{flex:0 0 auto; padding:12px 12px 18px}
+  .details-panel{display:flex; flex-direction:column; overflow-y:auto; padding:16px 16px 26px}
+  .score-card,.rules-card{
+    width:100%; height:100%; max-height:100%;
+    border-radius:0; border-width:0; overflow-y:auto;
+  }
+  .rules-head{border-radius:0}
+  .wood-panel .panel-foot{background:rgba(16,8,2,.35)}
+  .ev-fan{justify-content:flex-start}
 }
