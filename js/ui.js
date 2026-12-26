@@ -205,6 +205,8 @@ function renderAll() {
   el.board1.innerHTML = boardHTML(1);
   syncMobileView();
   keepHandOnScreen();
+  requestAnimationFrame(keepHandOnScreen);
+  setTimeout(keepHandOnScreen, 260);
 
   const ph = PHASES[G.phase] || PHASES.grow;
   el.phaseChip.textContent = ph.en;
