@@ -1170,3 +1170,14 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
     background:linear-gradient(180deg, rgba(34,18,7,.9), rgba(34,18,7,0));}
   .board:has(.rows.is-scrolled) .board-head::after{opacity:1}
 }
+
+/* the event card stays a card on a phone: fit its content and sit in the middle,
+   not a full-height sheet like the library and settings panels */
+@media (max-width:720px){
+  #eventOverlay{padding:18px; place-items:center; align-items:center}
+  #eventOverlay .event-card{max-height:calc(100dvh - 36px); overflow:auto}
+}
+
+/* Arabic: keep "+5" / "+2" reading left to right inside an RTL line */
+[dir="rtl"] .score-lines li b,
+[dir="rtl"] .score-total{unicode-bidi:isolate; direction:ltr}
