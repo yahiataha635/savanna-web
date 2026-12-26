@@ -203,19 +203,8 @@ function revealRowsWithCards() {
   const topOf = (e) => rows.scrollTop + (rect(e).top - box.top);
   const maxScroll = () => rows.scrollHeight - rows.clientHeight;
   const lastFilled = filled[filled.length - 1];
-  /* where we want to end up: the newest filled row sits on the bottom edge */
-  const desired = Math.round(topOf(lastFilled) + rect(lastFilled).height - box.height);
-  /* but always rest on a row header, so no card text is ever cut at the top edge */
-  let target = 0;
-  let bestDist = Infinity;
-  const snapPoints = [0];
-  rows.querySelectorAll('.row').forEach((r) => snapPoints.push(Math.round(topOf(r))));
-  snapPoints.forEach((c) => {
-    const d = Math.abs(c - desired);
-    if (d < bestDist || (d === bestDist && c > target)) { bestDist = d; target = c; }
-  });
-  if (target < 0) target = 0;
-  /* if that point cannot be reached, open just enough room below the last row */
+  /* rest with the newest filled row's header on the top edge: a row always starts the view, never a sliced card */
+  const target = Math.max(0, Math.round(topOf(lastFilled)));
   if (target > maxScroll() + 1) rows.style.paddingBottom = Math.ceil(target - maxScroll() + 2) + 'px';
   rows.scrollTop = target;
   rows.classList.toggle('is-scrolled', rows.scrollTop > 2);
