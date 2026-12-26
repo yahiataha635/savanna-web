@@ -188,14 +188,23 @@ function syncMobileView() {
 /* mobile: keep the rows that hold cards in view inside the board's scroll area */
 function revealRowsWithCards() {
   if (window.innerWidth > 720) return;
-  const rows = document.querySelector('#board0 .rows');
+  const pi = Number(document.body.dataset.showBoard || 0);
+  const rows = document.querySelector(`#board${pi} .rows`);
   if (!rows) return;
   const filled = [...rows.querySelectorAll('.row')].filter((r) => r.querySelector('.slots:not(.empty)'));
-  if (!filled.length) return;
+  if (!filled.length) { rows.scrollTop = 0; return; }
   const box = rows.getBoundingClientRect();
-  const target = filled[0].getBoundingClientRect();
-  if (target.top < box.top - 1 || target.bottom > box.bottom + 1) {
-    rows.scrollTop += Math.round(target.top - box.top) - 2;
+  const first = filled[0].getBoundingClientRect();
+  const last = filled[filled.length - 1].getBoundingClientRect();
+  if (last.bottom - first.top <= box.height + 1) {
+    /* every filled row fits: line the first one up under the top edge */
+    rows.scrollTop += Math.round(first.top - box.top) - 2;
+  } else if (last.height >= box.height) {
+    /* the newest row is taller than the viewport: show it from its header down */
+    rows.scrollTop += Math.round(last.top - box.top) - 2;
+  } else {
+    /* show the newest row whole, at the bottom of the viewport */
+    rows.scrollTop += Math.round(last.bottom - box.bottom) + 2;
   }
 }
 
@@ -482,6 +491,8 @@ if (el.mobileTabs) {
     if (!b) return;
     mobileShow = Number(b.dataset.board);
     syncMobileView();
+    revealRowsWithCards();
+    requestAnimationFrame(revealRowsWithCards);
   });
 }
 
