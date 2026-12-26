@@ -1019,15 +1019,9 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
 .score-sub{color:rgba(246,235,210,.85)}
 @media (max-width:720px){ .ev-fan{align-items:flex-start} .ev-card{align-self:flex-start; height:auto} }
 
-/* mobile: the hand is always on screen, pinned to the bottom of the board scroll */
+/* mobile: the hand sits in normal flow so the deck row and action button stay clear */
 @media (max-width:720px){
-  .board .hand-wrap{
-    position:sticky; bottom:0; z-index:6;
-    background:linear-gradient(180deg, rgba(43,24,9,.94), #2B1809 38%);
-    border-top:1px solid rgba(232,190,85,.45);
-    box-shadow:0 -10px 18px -10px rgba(0,0,0,.85);
-    padding-top:7px; padding-bottom:2px; margin-top:6px;
-  }
+  .board .hand-wrap{border-top:1px solid rgba(232,190,85,.45); padding-top:7px; margin-top:6px}
   .table{padding-bottom:96px}
 }
 
