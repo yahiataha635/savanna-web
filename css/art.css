@@ -1005,3 +1005,16 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
   .table{padding-bottom:96px}
   .board .hand-wrap{padding-bottom:6px}
 }
+
+/* final score: readable on the dark leather (the base sheet's ink colours are too dark) */
+.score-lines li{color:#F5E8CB; border-bottom-color:rgba(232,190,85,.30)}
+.score-lines li em{color:#EBC87F}
+.score-lines li b{color:#FFF6DA}
+.score-lines li.on b{color:#9CD98A}
+.score-name{color:#E8D6A8}
+.score-name b{color:#FFF3CE}
+.score-totalrow{color:#4A3A12}
+.score-lesson{color:#F1E4C6}
+.score-lesson b{color:#FFF3CE}
+.score-sub{color:rgba(246,235,210,.85)}
+@media (max-width:720px){ .ev-fan{align-items:flex-start} .ev-card{align-self:flex-start; height:auto} }

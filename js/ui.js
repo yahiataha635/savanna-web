@@ -203,7 +203,7 @@ function renderAll() {
   el.actionBtn.disabled = false;
   el.actionBtn.style.display = '';
   el.deckEvent.classList.remove('pulse');
-  el.deckEvent.disabled = true;
+  el.deckEvent.disabled = G.busy;   // always browsable; the draw button only flips when it is your flip
 
   if (G.phase === 'grow') {
     const humanTurn = !G.players[G.activePlayer].isBot;
