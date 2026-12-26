@@ -1120,3 +1120,36 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
 /* the mobile alert line lives in the round log, in reserved space */
 .log-line.toast-line{color:#F3D98F; font-weight:700}
 .log-line.toast-line.bad{color:#FFC9B0}
+
+/* mobile: an empty row is just its header line; it only opens up when it holds a card */
+@media (max-width:720px){
+  .board .rows .row.is-empty{padding-block:5px; min-height:0}
+  .board .rows .row.is-empty .slots{display:none}
+  .board .rows .row.is-empty .row-label{padding-block:5px}
+}
+
+/* mobile round log: one message, wrapped, never cut off at the edge */
+@media (max-width:720px){
+  .log-scroll{overflow:hidden; display:block; font-size:10.5px; line-height:1.3}
+  .log-scroll .log-line{display:none}
+  .log-scroll .log-line:first-child{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+    white-space:normal; overflow:hidden; word-break:normal}
+}
+
+@media (max-width:720px){
+  .hand .card .card-art{aspect-ratio:2/1}
+  .board .hand-head{margin:0 0 1px; padding:0}
+  .board .hand-wrap{padding-top:4px}
+}
+
+@media (max-width:720px){
+  .board .rows .card-facts div{font-size:9.8px; line-height:1.28}
+  .board .rows .card-facts{padding:3px 6px 4px; gap:2px}
+  .board .rows .card-name{font-size:13px; margin-top:2px}
+  .board .rows .card-art{margin-top:5px}
+}
+
+@media (max-width:720px){
+  .board .rows{scroll-snap-type:y proximity; scroll-padding-top:2px}
+  .board .rows .row{scroll-snap-align:start; scroll-margin-top:2px}
+}

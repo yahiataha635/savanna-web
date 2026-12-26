@@ -96,7 +96,7 @@ function rowHTML(pi, tier) {
   const selecting = G.selected && G.phase === 'grow' && G.activePlayer === pi && p.isHuman;
   const blocked = selecting && !droppable;
   return `
-    <div class="row tier-${tier} ${droppable ? 'droppable' : ''} ${blocked ? 'row-blocked' : ''}" data-tier="${tier}" data-p="${pi}">
+    <div class="row tier-${tier} ${cards.length ? '' : 'is-empty'} ${droppable ? 'droppable' : ''} ${blocked ? 'row-blocked' : ''}" data-tier="${tier}" data-p="${pi}">
       <div class="row-label">
         <span class="rl-en">${t.en}</span>
         <span class="rl-pts">${t.points} ${t.points === 1 ? 'point' : 'points'} each</span>
@@ -262,9 +262,9 @@ function logLine(html, cls = '') {
   const div = document.createElement('div');
   div.className = 'log-line ' + cls;
   div.innerHTML = html;
-  el.log.appendChild(div);
+  el.log.insertBefore(div, el.log.firstChild);
   el.log.scrollLeft = 0;
-  while (el.log.children.length > 40) el.log.removeChild(el.log.firstChild);
+  while (el.log.children.length > 40) el.log.removeChild(el.log.lastChild);
 }
 
 function clearLog() {
