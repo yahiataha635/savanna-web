@@ -1034,3 +1034,63 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
   .hand .card .card-points{font-size:10.5px; padding-block:2px}
   .hand .card{padding-bottom:4px}
 }
+
+/* mobile app layout: rows scroll inside the board, hand + buttons always visible, no dead space */
+@media (max-width:720px){
+  .table{display:flex; flex-direction:column; gap:8px; overflow:hidden; padding:8px 8px 6px}
+  .table > *, .board > *, .board .rows > *{min-width:0; max-width:100%}
+  .board, .center{width:100%; box-sizing:border-box}
+  .board{display:flex; flex-direction:column; min-height:0; flex:1 1 auto}
+  .board .rows{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding-bottom:2px}
+  .board .hand-wrap{flex:0 0 auto}
+  .center{position:static; flex:0 0 auto; margin:0}
+  .logbar{flex:0 0 auto}
+}
+
+/* mobile rows: empty rows stay thin so real cards get the scroll area */
+@media (max-width:720px){
+  .board .rows{display:flex; flex-direction:column; gap:6px}
+  .board .rows .row{display:flex; flex-direction:column; align-items:stretch; gap:4px; flex:0 0 auto; min-height:0}
+  .board .rows .row .slots{flex:0 0 auto}
+  .board .rows .row .slots.empty{min-height:24px; height:24px; padding:0}
+  .board .rows .row .slots.empty::after{content:none}
+}
+
+/* mobile: shave the chrome so the rows scroll area can show a full card row */
+@media (max-width:720px){
+  .board{padding:6px}
+  .hand .card .card-art{aspect-ratio:16/9}
+  .board .hand-head{font-size:10.5px; margin-bottom:2px}
+  .board .hand-wrap{padding-top:5px; margin-top:4px}
+  .board .hand .card{padding-bottom:3px}
+  .center{padding:6px; gap:5px}
+  .cta{padding:10px 8px}
+  .deck{padding:6px 5px}
+  .table{gap:6px; padding:6px 8px 4px}
+}
+
+/* mobile hand: compact tiles (thumb + name + points) so the board keeps the room */
+@media (max-width:720px){
+  .hand .card{
+    display:grid; grid-template-columns:76px minmax(0,1fr);
+    grid-template-areas:"art top" "art name" "art sci";
+    align-items:center; column-gap:8px; padding:5px; min-height:88px;
+  }
+  .hand .card .card-top{grid-area:top; padding:0; background:none; border:0}
+  .hand .card .card-art{grid-area:art; width:76px; height:76px; aspect-ratio:auto; margin:0; border-radius:8px; overflow:hidden}
+  .hand .card .card-art img{width:100%; height:100%; object-fit:cover; border-radius:0}
+  .hand .card .card-name{grid-area:name; font-size:13px; margin:0; text-align:left}
+  .hand .card .card-sci{grid-area:sci; font-size:10px; text-align:left}
+  .hand .card .card-facts{display:none}
+}
+
+@media (max-width:720px){
+  .hand .card{row-gap:2px; align-content:center}
+  .hand .card .card-top{line-height:1.1; margin:0}
+  .hand .card .card-name{line-height:1.15; margin:0}
+  .hand .card .card-sci{line-height:1.1; margin:0}
+}
+
+@media (max-width:720px){
+  .hand .card.unplayable::after{left:4px; right:auto; top:4px; bottom:auto; font-size:8.5px; padding:2px 5px; border-radius:6px}
+}

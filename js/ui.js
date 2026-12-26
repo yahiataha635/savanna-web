@@ -185,18 +185,17 @@ function syncMobileView() {
 }
 
 
-/* mobile: never leave the player's hand cut off below the board scroll */
-function keepHandOnScreen() {
+/* mobile: keep the rows that hold cards in view inside the board's scroll area */
+function revealRowsWithCards() {
   if (window.innerWidth > 720) return;
-  const table = document.getElementById('table');
-  const hand = el.board0 && el.board0.querySelector('.hand-wrap');
-  if (!table || !hand) return;
-  const tr = table.getBoundingClientRect();
-  const hr = hand.getBoundingClientRect();
-  const foot = document.querySelector('.center');          // the pinned deck row + action button
-  const limit = Math.min(tr.bottom, foot ? foot.getBoundingClientRect().top : tr.bottom);
-  if (hr.bottom > limit - 8) {
-    table.scrollTop += Math.ceil(hr.bottom - limit) + 10;
+  const rows = document.querySelector('#board0 .rows');
+  if (!rows) return;
+  const filled = [...rows.querySelectorAll('.row')].filter((r) => r.querySelector('.slots:not(.empty)'));
+  if (!filled.length) return;
+  const box = rows.getBoundingClientRect();
+  const target = filled[0].getBoundingClientRect();
+  if (target.top < box.top - 1 || target.bottom > box.bottom + 1) {
+    rows.scrollTop += Math.round(target.top - box.top) - 2;
   }
 }
 
@@ -204,9 +203,8 @@ function renderAll() {
   el.board0.innerHTML = boardHTML(0);
   el.board1.innerHTML = boardHTML(1);
   syncMobileView();
-  keepHandOnScreen();
-  requestAnimationFrame(keepHandOnScreen);
-  setTimeout(keepHandOnScreen, 260);
+  revealRowsWithCards();
+  requestAnimationFrame(revealRowsWithCards);
 
   const ph = PHASES[G.phase] || PHASES.grow;
   el.phaseChip.textContent = ph.en;
