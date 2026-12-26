@@ -205,12 +205,16 @@ function revealRowsWithCards() {
   const lastFilled = filled[filled.length - 1];
   /* where we want to end up: the newest filled row sits on the bottom edge */
   const desired = Math.round(topOf(lastFilled) + rect(lastFilled).height - box.height);
-  /* but only rest on a row header or a card top, so no card text is ever cut at the top edge */
+  /* but always rest on a row header, so no card text is ever cut at the top edge */
   let target = 0;
+  let bestDist = Infinity;
   const snapPoints = [0];
   rows.querySelectorAll('.row').forEach((r) => snapPoints.push(Math.round(topOf(r))));
-  rows.querySelectorAll('.row > .slots > .card').forEach((c) => snapPoints.push(Math.round(topOf(c))));
-  snapPoints.forEach((c) => { if (c <= desired + 1 && c > target) target = c; });
+  snapPoints.forEach((c) => {
+    const d = Math.abs(c - desired);
+    if (d < bestDist || (d === bestDist && c > target)) { bestDist = d; target = c; }
+  });
+  if (target < 0) target = 0;
   /* if that point cannot be reached, open just enough room below the last row */
   if (target > maxScroll() + 1) rows.style.paddingBottom = Math.ceil(target - maxScroll() + 2) + 'px';
   rows.scrollTop = target;
