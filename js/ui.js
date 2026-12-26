@@ -256,6 +256,7 @@ function clearLog() {
 
 function toast(msg, kind = '') {
   const t = document.createElement('div');
+  while (el.toasts.firstChild) el.toasts.removeChild(el.toasts.firstChild);
   t.className = 'toast ' + kind;
   t.textContent = msg;
   el.toasts.appendChild(t);
