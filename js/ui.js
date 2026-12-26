@@ -191,22 +191,24 @@ function revealRowsWithCards() {
   const pi = Number(document.body.dataset.showBoard || 0);
   const rows = document.querySelector(`#board${pi} .rows`);
   if (!rows) return;
+  rows.style.paddingBottom = '';
   const filled = [...rows.querySelectorAll('.row')].filter((r) => r.querySelector('.slots:not(.empty)'));
-  if (!filled.length) { rows.scrollTop = 0; return; }
-  const box = rows.getBoundingClientRect();
-  const first = filled[0].getBoundingClientRect();
-  const last = filled[filled.length - 1].getBoundingClientRect();
-  const atRowTop = (el) => rows.scrollTop + (el.getBoundingClientRect().top - box.top);
-  if (last.bottom - first.top <= box.height + 1) {
-    /* every filled row fits: line the first one up under the top edge */
-    rows.scrollTop = atRowTop(first);
-  } else if (last.height >= box.height) {
-    /* the newest row is taller than the viewport: show it from its header down */
-    rows.scrollTop = atRowTop(last);
-  } else {
-    /* show the newest row whole, at the bottom of the viewport, snapped to its header */
-    rows.scrollTop = atRowTop(last);
+  if (!filled.length) {
+    rows.scrollTop = 0;
+    rows.classList.remove('is-scrolled');
+    return;
   }
+  const box = rows.getBoundingClientRect();
+  const first = filled[0];
+  const last = filled[filled.length - 1];
+  const topOf = (el) => rows.scrollTop + (el.getBoundingClientRect().top - box.top);
+  const maxScroll = () => rows.scrollHeight - rows.clientHeight;
+  /* every filled row fits -> first one under the top edge; otherwise the newest row from its header */
+  const fits = last.getBoundingClientRect().bottom - first.getBoundingClientRect().top <= box.height + 1;
+  const target = Math.round(topOf(fits ? first : last));
+  /* if that row cannot reach the top edge, open just enough room below it so it can */
+  if (target > maxScroll() + 1) rows.style.paddingBottom = Math.ceil(target - maxScroll() + 2) + 'px';
+  rows.scrollTop = target;
   rows.classList.toggle('is-scrolled', rows.scrollTop > 2);
 }
 
