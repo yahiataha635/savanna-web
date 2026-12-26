@@ -1153,3 +1153,10 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
   .board .rows{scroll-snap-type:y proximity; scroll-padding-top:2px}
   .board .rows .row{scroll-snap-align:start; scroll-margin-top:2px}
 }
+
+/* mobile: one order on both tabs — tabs, board, hand, deck/action bar, round log */
+@media (max-width:720px){
+  .table{display:flex; flex-direction:column}
+  .table > .board{order:1}
+  .table > .center{order:2; margin-top:auto}
+}
