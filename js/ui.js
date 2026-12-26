@@ -193,8 +193,8 @@ function keepHandOnScreen() {
   if (!table || !hand) return;
   const tr = table.getBoundingClientRect();
   const hr = hand.getBoundingClientRect();
-  if (hr.bottom > tr.bottom - 4) {
-    table.scrollTop += Math.ceil(hr.bottom - tr.bottom) + 8;
+  if (hr.bottom > tr.bottom - 16) {
+    table.scrollTop += Math.ceil(hr.bottom - tr.bottom) + 20;
   }
 }
 
