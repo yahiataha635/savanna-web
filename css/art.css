@@ -1030,3 +1030,13 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
   }
   .table{padding-bottom:8px}
 }
+
+/* mobile hand: compact cards (art + name + points) so the whole hand fits on screen */
+@media (max-width:720px){
+  .hand .card .card-facts{display:none}
+  .hand .card .card-art{aspect-ratio:16/10}
+  .hand .card .card-name{font-size:13px; margin-top:2px}
+  .hand .card .card-sci{font-size:10px}
+  .hand .card .card-points{font-size:10.5px; padding-block:2px}
+  .hand .card{padding-bottom:4px}
+}
