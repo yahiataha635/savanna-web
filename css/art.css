@@ -1164,8 +1164,8 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
 /* mobile: soft fade at the top of the rows when the board is scrolled, so a half-seen row reads as scroll */
 @media (max-width:720px){
   .board{position:relative}
-  .board .board-head{position:relative}
-  .board .board-head::after{content:""; position:absolute; left:2px; right:2px; bottom:-13px; height:13px;
+  .board .board-head{position:relative; z-index:6}
+  .board .board-head::after{content:""; position:absolute; z-index:7; left:2px; right:2px; bottom:-13px; height:13px;
     pointer-events:none; opacity:0; transition:opacity .18s ease;
     background:linear-gradient(180deg, rgba(34,18,7,.9), rgba(34,18,7,0));}
   .board:has(.rows.is-scrolled) .board-head::after{opacity:1}
