@@ -74,7 +74,7 @@
   const stepIcons = $id('stepIcons');
   if (stepIcons && typeof EVENTS !== 'undefined') {
     stepIcons.innerHTML = EVENTS.slice(0, 4)
-      .map((ev) => `<span class="ev-mini" title="${ev.name}">${ev.icon || ''}</span>`)
+      .map((ev) => `<span class="ev-mini" title="${pick(ev.name, ev.nameAr)}">${ev.icon || ''}</span>`)
       .join('');
   }
   const howtoRules = $id('howtoFullRules');
@@ -98,7 +98,8 @@
       const b = e.target.closest('.lib-tab');
       if (!b) return;
       tabs.querySelectorAll('.lib-tab').forEach((n) => n.classList.toggle('is-on', n === b));
-      renderLibrary(LIB_TABS.includes(b.dataset.tier) ? b.dataset.tier : 'all');
+      currentTier = LIB_TABS.includes(b.dataset.tier) ? b.dataset.tier : 'all';
+      renderLibrary(currentTier);
     });
   }
 
@@ -106,17 +107,18 @@
   function openDetails(id) {
     const d = typeof CARDS !== 'undefined' ? CARDS[id] : null;
     if (!d) return;
-    const eats = d.tier === 'producer' ? 'Sunlight & soil'
-      : d.exempt ? 'Carrion & remains'
-        : d.eats.map((k) => CARDS[k].name).join(', ');
-    const eatenBy = d.eatenBy.length ? d.eatenBy.map((k) => CARDS[k].name).join(', ') : 'Nothing on this board';
+    const eats = d.tier === 'producer' ? t('sunlight')
+      : d.exempt ? t('carrion')
+        : joinList(d.eats.map((k) => CARDS[k].name));
+    const eatenBy = d.eatenBy.length ? joinList(d.eatenBy.map((k) => CARDS[k].name)) : t('nothingOnBoard');
     $id('detailsCard').innerHTML = cardHTML({ uid: 'det-' + id, id, bonus: 0 }, { full: true });
+    $id('detailsOverlay').dataset.card = id;
     $id('detailsList').innerHTML = `
-      <dt>Type</dt><dd><span class="details-pill" style="background:${TIERS[d.tier].color}">${TIER_LABEL[d.tier]}</span></dd>
-      <dt>Points</dt><dd>${TIERS[d.tier].points} point${TIERS[d.tier].points > 1 ? 's' : ''} each</dd>
-      <dt>Eats</dt><dd>${eats}</dd>
-      <dt>Eaten by</dt><dd>${eatenBy}</dd>
-      <dt>Fact</dt><dd>${d.skill || ''}</dd>`;
+      <dt>${t('type')}</dt><dd><span class="details-pill" style="background:${TIERS[d.tier].color}">${tierLabel(d.tier)}</span></dd>
+      <dt>${t('points')}</dt><dd>${t(TIERS[d.tier].points > 1 ? 'ptsEach' : 'ptsEachOne', { n: TIERS[d.tier].points })}</dd>
+      <dt>${t('eats')}</dt><dd>${eats}</dd>
+      <dt>${t('eatenBy')}</dt><dd>${eatenBy}</dd>
+      <dt>${t('fact')}</dt><dd>${pick(d.skill, d.skillAr) || ''}</dd>`;
     open('detailsOverlay');
   }
   const grid = $id('libGrid');
@@ -137,11 +139,11 @@
     evFan.innerHTML = list.map((ev, i) => `
       <div class="ev-card" style="--r:${(i - 2) * 2.2}deg">
         <div class="ev-ico">${ev.icon || ''}</div>
-        <h4>${ev.name}</h4>
-        <p>${ev.rule}</p>
+        <h4>${pick(ev.name, ev.nameAr)}</h4>
+        <p>${pick(ev.rule, ev.ruleAr)}</p>
       </div>`).join('');
     const draw = $id('evDraw');
-    if (draw) draw.textContent = `Draw Event · ${left} left`;
+    if (draw) draw.textContent = t('drawEventLeft', { n: left });
   }
   /* the deck button opens the modal instead of flipping straight away */
   document.addEventListener('click', (e) => {
@@ -193,6 +195,27 @@
   if (gear) gear.addEventListener('click', () => open('settingsOverlay'));
   const menuSettings = $id('menuSettings');
   if (menuSettings) menuSettings.addEventListener('click', () => open('settingsOverlay'));
+
+  /* ---------- language change: repaint everything that was built in JS ---------- */
+  let currentTier = 'all';
+  window.onLangChange = () => {
+    if (typeof G !== 'undefined' && G.players && G.players.length) {
+      if (typeof setPlayerNames === 'function') setPlayerNames();
+      if (typeof renderAll === 'function') renderAll();
+      const sc = $id('scoreOverlay');
+      if (sc && !sc.hidden && typeof showScore === 'function') showScore();
+    }
+    const lib = $id('libraryOverlay');
+    if (lib && !lib.hidden) renderLibrary(currentTier);
+    const ev = $id('eventDeckOverlay');
+    if (ev && !ev.hidden) renderEventFan();
+    const det = $id('detailsOverlay');
+    if (det && !det.hidden && det.dataset.card && typeof CARDS !== 'undefined') {
+      openDetails(det.dataset.card);
+    }
+    const eb = $id('evDraw');
+    if (eb && $id('eventDeckOverlay') && $id('eventDeckOverlay').hidden) eb.textContent = t('drawEvent');
+  };
 
   /* ---------- escape closes the top panel ---------- */
   document.addEventListener('keydown', (e) => {

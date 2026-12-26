@@ -5,6 +5,7 @@ const TIERS = {
   producer: {
     key: 'producer',
     en: 'PRODUCERS',
+    ar: 'المنتِجات',
     points: 1,
     color: '#2F6B3C',
     tint: '#E9F2E2',
@@ -13,6 +14,7 @@ const TIERS = {
   primary: {
     key: 'primary',
     en: 'PRIMARY CONSUMERS',
+    ar: 'المستهلكون الأوائل',
     points: 2,
     color: '#A8791B',
     tint: '#F8F0D6',
@@ -21,6 +23,7 @@ const TIERS = {
   secondary: {
     key: 'secondary',
     en: 'SECONDARY CONSUMERS',
+    ar: 'المستهلكون الثواني',
     points: 3,
     color: '#C05F2B',
     tint: '#FBE8D6',
@@ -29,6 +32,7 @@ const TIERS = {
   apex: {
     key: 'apex',
     en: 'APEX PREDATORS',
+    ar: 'المفترسات العليا',
     points: 4,
     color: '#7C2038',
     tint: '#F7E2E6',
@@ -37,6 +41,7 @@ const TIERS = {
   recycler: {
     key: 'recycler',
     en: 'SCAVENGERS & DECOMPOSERS',
+    ar: 'المحلّلون والكانسات',
     points: 2,
     color: '#4F4F7A',
     tint: '#ECEAF5',
@@ -57,6 +62,8 @@ const CARDS = {
     eats: [], eatenBy: ['gazelle', 'zebra', 'baboon'],
     skill: 'Comes back fast after the first rain',
     note: 'The base of the web: without it nothing lives.',
+    skillAr: 'يعود سريعًا بعد أول مطر',
+    noteAr: 'قاعدة الشبكة: بدونها لا يعيش شيء.',
   },
   acacia: {
     id: 'acacia', tier: 'producer', emoji: '🌳',
@@ -64,6 +71,8 @@ const CARDS = {
     eats: [], eatenBy: ['gazelle', 'zebra', 'baboon'],
     skill: 'Pods are high in protein',
     note: 'Gazelles, zebras and baboons all feed on it.',
+    skillAr: 'قرونها غنية بالبروتين',
+    noteAr: 'الغزلان والحمار الوحشي والبابون كلهم يتغذون عليها.',
   },
   shrub: {
     id: 'shrub', tier: 'producer', emoji: '🌿',
@@ -71,6 +80,8 @@ const CARDS = {
     eats: [], eatenBy: ['gazelle', 'zebra'],
     skill: 'Stays green through the dry season',
     note: 'The backup food when the grass dries out.',
+    skillAr: 'تبقى خضراء خلال موسم الجفاف',
+    noteAr: 'الغذاء الاحتياطي عندما يجف العشب.',
   },
   marula: {
     id: 'marula', tier: 'producer', emoji: '🌴',
@@ -78,6 +89,8 @@ const CARDS = {
     eats: [], eatenBy: ['baboon'],
     skill: 'Heavy fruit in summer',
     note: 'Feeds the baboon, which depends on more than one plant.',
+    skillAr: 'ثمار كثيرة في الصيف',
+    noteAr: 'تغذّي البابون، وهو يعتمد على أكثر من نبتة.',
   },
 
   gazelle: {
@@ -86,6 +99,8 @@ const CARDS = {
     eats: ['grass', 'shrub', 'acacia', 'marula'], eatenBy: ['cheetah', 'lion', 'hyena', 'wilddog'],
     skill: 'Fast, it outruns the cheetah',
     note: 'Eats more than one plant, which makes it harder to starve out.',
+    skillAr: 'سريع، يسبق الفهد',
+    noteAr: 'يأكل أكثر من نبتة، وهذا يصعّب تجويعه.',
   },
   zebra: {
     id: 'zebra', tier: 'primary', emoji: '🦓',
@@ -93,6 +108,8 @@ const CARDS = {
     eats: ['grass', 'shrub', 'acacia'], eatenBy: ['lion', 'hyena', 'wilddog'],
     skill: 'Eats the coarse grass',
     note: 'Big herds, and it feeds from more than one source.',
+    skillAr: 'يأكل العشب الخشن',
+    noteAr: 'قطعان كبيرة، ويتغذى من أكثر من مصدر.',
   },
 
   baboon: {
@@ -101,6 +118,8 @@ const CARDS = {
     eats: ['grass', 'marula', 'acacia'], eatenBy: ['lion'],
     skill: 'Climbs for the fruit',
     note: 'Partly omnivorous: plant matter and insects.',
+    skillAr: 'يتسلق ليصل إلى الثمار',
+    noteAr: 'قارت جزئيًا: نباتات وحشرات.',
   },
   hyena: {
     id: 'hyena', tier: 'secondary', emoji: '🐺',
@@ -108,6 +127,8 @@ const CARDS = {
     eats: ['gazelle', 'zebra'], eatenBy: ['lion'],
     skill: 'Hunts in groups',
     note: 'If the gazelle and zebra go, the hyena starves.',
+    skillAr: 'يصطاد في مجموعات',
+    noteAr: 'إذا اختفى الغزال والحمار الوحشي، يتضور الضبع.',
   },
   wilddog: {
     id: 'wilddog', tier: 'secondary', emoji: '🐕',
@@ -115,6 +136,8 @@ const CARDS = {
     eats: ['gazelle', 'zebra'], eatenBy: ['lion'],
     skill: 'Runs long distances',
     note: 'Hunts by long, coordinated chases.',
+    skillAr: 'يجري لمسافات طويلة',
+    noteAr: 'يصطاد بمطاردات طويلة منظمة.',
   },
 
   cheetah: {
@@ -123,6 +146,8 @@ const CARDS = {
     eats: ['gazelle'], eatenBy: ['lion'],
     skill: 'The fastest land animal',
     note: 'Leans on the gazelle alone — that is its weakness.',
+    skillAr: 'أسرع حيوان بري',
+    noteAr: 'يعتمد على الغزال وحده، وهذه نقطة ضعفه.',
   },
   lion: {
     id: 'lion', tier: 'apex', emoji: '🦁',
@@ -130,6 +155,8 @@ const CARDS = {
     eats: ['zebra', 'gazelle', 'hyena', 'wilddog', 'baboon'], eatenBy: [],
     skill: 'Takes almost anything',
     note: 'Top of the web: nothing eats it.',
+    skillAr: 'يأكل أي شيء تقريبًا',
+    noteAr: 'قمة الشبكة: لا شيء يأكله.',
   },
 
   vulture: {
@@ -138,6 +165,8 @@ const CARDS = {
     eats: [], eatenBy: [],
     skill: 'Eats anything dead',
     note: 'Stops disease spreading and keeps the savanna clean.',
+    skillAr: 'يأكل أي شيء ميت',
+    noteAr: 'يمنع انتشار المرض ويحفظ السافانا نظيفة.',
     exempt: true,
   },
   termite: {
@@ -146,6 +175,8 @@ const CARDS = {
     eats: [], eatenBy: [],
     skill: 'Breaks down dead plant matter into soil',
     note: 'Decomposer: it opens the way for new growth.',
+    skillAr: 'يحوّل النباتات الميتة إلى تربة',
+    noteAr: 'محلّل: يفتح الطريق لنمو جديد.',
     exempt: true,
   },
 };
@@ -166,6 +197,9 @@ const EVENTS = [
     name: 'First rains', emoji: '🌧️',
     rule: 'The rains come: each player adds one producer from the deck straight into their web.',
     why: 'Rain brings the grass back. The bottom row grows for both players, so a board that lost its plants gets food again.',
+    nameAr: 'أول المطر',
+    ruleAr: 'يأتي المطر: كل لاعب يضيف منتِجًا واحدًا من الرزمة مباشرة إلى شبكته.',
+    whyAr: 'المطر يعيد العشب. الصف السفلي ينمو للاعبين معًا، فتعود اللوحة التي فقدت نباتاتها إلى الغذاء.',
     effect: { addProducer: 1 },
   },
   {
@@ -174,6 +208,9 @@ const EVENTS = [
     name: 'Wildfire', emoji: '🔥',
     rule: 'Burns one producer, and takes one animal from the row above it (a primary consumer) with it.',
     why: 'Fire starts in the plants. If you hold more than one plant you lose just one, and the web stays standing.',
+    nameAr: 'حريق بري',
+    ruleAr: 'يحرق منتِجًا واحدًا، ويأخذ معه حيوانًا واحدًا من الصف الذي فوقه (مستهلك أول).',
+    whyAr: 'النار تبدأ في النباتات. إذا كانت لديك أكثر من نبتة تخسر واحدة فقط، وتبقى الشبكة واقفة.',
     effect: { remove: { producer: 1, primary: 1 } },
   },
   {
@@ -182,6 +219,9 @@ const EVENTS = [
     name: 'Drought', emoji: '☀️',
     rule: 'The grazing dries up: one producer dies for each player.',
     why: 'A hit on the base. A player leaning on a single plant has nothing left to eat afterwards.',
+    nameAr: 'جفاف',
+    ruleAr: 'يجف المرعى: يموت منتِج واحد لكل لاعب.',
+    whyAr: 'ضربة في القاعدة. من يعتمد على نبتة واحدة لا يبقى له ما يأكله بعدها.',
     effect: { remove: { producer: 1 } },
   },
   {
@@ -190,6 +230,9 @@ const EVENTS = [
     name: 'Locust swarm', emoji: '🦗',
     rule: 'The swarm strips the green: one producer dies for each player.',
     why: 'Locusts hit the plants. A wider mix of plants spreads the loss.',
+    nameAr: 'سرب جراد',
+    ruleAr: 'السرب يقضي على الأخضر: يموت منتِج واحد لكل لاعب.',
+    whyAr: 'الجراد يضرب النباتات. تنويع النباتات يوزّع الخسارة.',
     effect: { remove: { producer: 1 } },
   },
   {
@@ -198,6 +241,9 @@ const EVENTS = [
     name: 'Flood', emoji: '🌊',
     rule: 'Water covers the grazing: one primary consumer dies for each player.',
     why: 'A loss in the second row, and the cascade can climb from there.',
+    nameAr: 'فيضان',
+    ruleAr: 'الماء يغطي المرعى: يموت مستهلك أول واحد لكل لاعب.',
+    whyAr: 'خسارة في الصف الثاني، والانهيار قد يصعد من هناك.',
     effect: { remove: { primary: 1 } },
   },
   {
@@ -206,6 +252,9 @@ const EVENTS = [
     name: 'Disease outbreak', emoji: '🦠',
     rule: 'Disease among the animals: one secondary consumer dies for each player.',
     why: 'The middle rows are what link the web together. When they fall, what sits above them falls too.',
+    nameAr: 'تفشّي مرض',
+    ruleAr: 'مرض بين الحيوانات: يموت مستهلك ثانٍ واحد لكل لاعب.',
+    whyAr: 'الصفوف الوسطى هي التي تربط الشبكة. عندما تسقط، يسقط ما فوقها أيضًا.',
     effect: { remove: { secondary: 1 } },
   },
   {
@@ -214,6 +263,9 @@ const EVENTS = [
     name: 'Poaching', emoji: '🎯',
     rule: 'Poachers take one apex predator from each player.',
     why: 'The top of the web comes off easily, but with a wide web the rest keeps living.',
+    nameAr: 'صيد جائر',
+    ruleAr: 'الصيادون يأخذون مفترسًا أعلى واحدًا من كل لاعب.',
+    whyAr: 'قمة الشبكة تُنتزع بسهولة، لكن مع شبكة واسعة يستمر الباقي في الحياة.',
     effect: { remove: { apex: 1 } },
   },
   {
@@ -222,6 +274,9 @@ const EVENTS = [
     name: 'Carcass bounty', emoji: '🦴',
     rule: 'A big animal dies: every recycler on the board gets +2 points. Nothing dies today.',
     why: 'Scavengers profit from death, so having them in the web raises your score.',
+    nameAr: 'جيفة وفيرة',
+    ruleAr: 'يموت حيوان كبير: كل محلّل على اللوحة يأخذ +2 نقطة. لا يموت شيء اليوم.',
+    whyAr: 'الكانسات تستفيد من الموت، فوجودها في الشبكة يرفع نتيجتك.',
     effect: { bonus: { recycler: 2 } },
   },
 ];

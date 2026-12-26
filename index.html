@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=qb21" />
-<link rel="stylesheet" href="css/art.css?v=qb21" />
+<link rel="stylesheet" href="css/style.css?v=qb22" />
+<link rel="stylesheet" href="css/art.css?v=qb22" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232F6B3C'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle'%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
@@ -19,7 +19,7 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand-mark">SAVANNA WEB</span>
-      <span class="brand-sub">the savanna food web game</span>
+      <span class="brand-sub" data-i18n="brandSub">the savanna food web game</span>
     </div>
     <div class="phase-wrap">
       <span class="phase-chip" id="phaseChip" data-phase="grow">GROW</span>
@@ -27,9 +27,9 @@
     </div>
     <div class="topbar-right">
       <span class="round-chip" id="roundChip">ROUND 1 / 6</span>
-      <button class="ghost-btn" id="rulesBtn" type="button" aria-label="Rules">RULES</button>
-      <button class="ghost-btn icon" id="settingsBtn" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></button>
-      <button class="ghost-btn icon" id="restartBtn" type="button" title="New game" aria-label="New game">↺</button>
+      <button class="ghost-btn" id="rulesBtn" type="button" aria-label="Rules" data-i18n="rules" data-i18n-aria="rules">RULES</button>
+      <button class="ghost-btn icon" id="settingsBtn" type="button" aria-label="Settings" data-i18n-aria="settings"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></button>
+      <button class="ghost-btn icon" id="restartBtn" type="button" title="New game" aria-label="New game" data-i18n-title="newGameTitle" data-i18n-aria="newGameTitle">↺</button>
     </div>
   </header>
 
@@ -49,11 +49,11 @@
           <span class="deck-sub" id="deckCount">30 cards</span>
         </button>
         <button class="deck deck-event" id="deckEvent" type="button">
-          <span class="deck-top">EVENT DECK</span>
+          <span class="deck-top" data-i18n="deckEventName">EVENT DECK</span>
           <span class="deck-sub" id="eventCount">8 events</span>
         </button>
       </div>
-      <button class="cta" id="actionBtn" type="button">Start the round</button>
+      <button class="cta" id="actionBtn" type="button" data-i18n="startRound">Start the round</button>
       <div class="turn-info" id="turnInfo"></div>
     </aside>
 
@@ -61,7 +61,7 @@
   </main>
 
   <footer class="logbar">
-    <div class="log-title">ROUND LOG</div>
+    <div class="log-title" data-i18n="logTitle">ROUND LOG</div>
     <div class="log-scroll" id="log"></div>
   </footer>
 
@@ -72,15 +72,20 @@
   <div class="start-card">
     <div class="start-copy">
       <div class="plaque">
-        <div class="start-eyebrow">A CARD GAME OF THE SAVANNA</div>
+        <div class="start-eyebrow" data-i18n="eyebrow">A CARD GAME OF THE SAVANNA</div>
         <h1>SAVANNA<span>WEB</span></h1>
       </div>
-      <p class="start-lead">Build a food web that survives six rounds of weather.</p>
+      <p class="start-lead" data-i18n="lead">Build a food web that survives six rounds of weather.</p>
       <div class="start-actions">
-        <button class="primary-btn menu-btn" id="playBtn" data-mode="bot" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12z" fill="currentColor"/></svg>Play</button>
-        <button class="secondary-btn menu-btn" id="menuHowto" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 5.6C4 4.7 4.7 4 5.6 4H11v16H5.6A1.6 1.6 0 0 1 4 18.4zM13 4h5.4c.9 0 1.6.7 1.6 1.6v12.8c0 .9-.7 1.6-1.6 1.6H13z"/></svg>How to Play</button>
-        <button class="secondary-btn menu-btn" id="menuLibrary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="3" y="7" width="10" height="13" rx="2"/><rect x="11" y="4" width="10" height="13" rx="2" opacity=".75"/></svg>Cards Library</button>
-        <button class="secondary-btn menu-btn" id="menuSettings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>Settings</button>
+        <button class="primary-btn menu-btn" id="playBtn" data-mode="bot" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12z" fill="currentColor"/></svg><span data-i18n="play">Play</span></button>
+        <button class="secondary-btn menu-btn" id="menuHowto" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 5.6C4 4.7 4.7 4 5.6 4H11v16H5.6A1.6 1.6 0 0 1 4 18.4zM13 4h5.4c.9 0 1.6.7 1.6 1.6v12.8c0 .9-.7 1.6-1.6 1.6H13z"/></svg><span data-i18n="howto">How to Play</span></button>
+        <button class="secondary-btn menu-btn" id="menuLibrary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="3" y="7" width="10" height="13" rx="2"/><rect x="11" y="4" width="10" height="13" rx="2" opacity=".75"/></svg><span data-i18n="library">Cards Library</span></button>
+        <button class="secondary-btn menu-btn" id="menuSettings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg><span data-i18n="settings">Settings</span></button>
+        <div class="lang-line" id="langLine" role="group" aria-label="Language">
+          <button class="lang-opt" data-lang="ar" type="button" lang="ar">العربية</button>
+          <span class="lang-dot" aria-hidden="true">·</span>
+          <button class="lang-opt" data-lang="en" type="button" lang="en">English</button>
+        </div>
       </div>
     </div>
     <div class="start-art" id="startArt" aria-hidden="true"></div>
@@ -90,14 +95,14 @@
 <!-- Event card -->
 <div class="overlay" id="eventOverlay" hidden>
   <div class="event-card" id="eventCard">
-    <div class="event-head"><span>EVENT</span><span>WEATHER</span></div>
+    <div class="event-head"><span data-i18n="eventLabel">EVENT</span><span data-i18n="weatherLabel">WEATHER</span></div>
     <div class="event-emoji" id="eventEmoji">🔥</div>
     <h2 id="eventTitle">Wildfire</h2>
     <p class="event-rule" id="eventRule"></p>
-    <div class="event-why"><span>Why it matters</span><p id="eventWhy"></p></div>
+    <div class="event-why"><span data-i18n="whyMatters">Why it matters</span><p id="eventWhy"></p></div>
     <div class="event-foot">
       <span id="eventMeta">SHARED DECK · round 1 of 6</span>
-      <button class="primary-btn small" id="eventApply" type="button">NEXT</button>
+      <button class="primary-btn small" id="eventApply" type="button" data-i18n="next">NEXT</button>
     </div>
   </div>
 </div>
@@ -111,10 +116,10 @@
 <div class="overlay" id="rulesOverlay" hidden>
   <div class="rules-card">
     <div class="rules-head">
-      <h2>SAVANNA WEB — rules</h2>
-      <button class="ghost-btn icon" id="rulesClose" type="button" aria-label="Close">✕</button>
+      <h2>SAVANNA WEB — <span data-i18n="rules">rules</span></h2>
+      <button class="ghost-btn icon" id="rulesClose" type="button" aria-label="Close" data-i18n-aria="close">✕</button>
     </div>
-    <div class="rules-body">
+    <div class="rules-body" data-i18n-html="rulesHTML">
       <h3>Setup</h3>
       <p>Two players facing each other, each with their own board. Each player holds 4 cards, the rest form one shared deck in the middle. One of them is the keeper, and the keeper flips the event card every round.</p>
 
@@ -156,41 +161,41 @@
   <div class="paper-panel">
     <div class="panel-head">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M4 5.6C4 4.7 4.7 4 5.6 4H11v16H5.6A1.6 1.6 0 0 1 4 18.4zM13 4h5.4c.9 0 1.6.7 1.6 1.6v12.8c0 .9-.7 1.6-1.6 1.6H13z"/></svg>
-      <h2>How to Play</h2>
-      <button class="ghost-btn icon panel-close" data-close="howtoOverlay" type="button" aria-label="Close">&#10005;</button>
+      <h2 data-i18n="howtoTitle">How to Play</h2>
+      <button class="ghost-btn icon panel-close" data-close="howtoOverlay" type="button" aria-label="Close" data-i18n-aria="close">&#10005;</button>
     </div>
     <ol class="howto-steps">
       <li>
         <span class="step-num">1</span>
         <div class="step-body">
-          <h3>Build a Food Web</h3>
-          <p>Arrange cards into a food web (producer &rarr; consumer &rarr; apex).</p>
+          <h3 data-i18n="step1Title">Build a Food Web</h3>
+          <p data-i18n="step1Body">Arrange cards into a food web (producer &rarr; consumer &rarr; apex).</p>
           <div class="step-chain">
-            <img src="img/grass.jpg" alt="Producer" /><span class="arrow">&rarr;</span>
-            <img src="img/gazelle.jpg" alt="Primary consumer" /><span class="arrow">&rarr;</span>
-            <img src="img/lion.jpg" alt="Apex predator" />
+            <img src="img/grass.jpg" alt="Producer" data-i18n-alt="altProducer" /><span class="arrow">&rarr;</span>
+            <img src="img/gazelle.jpg" alt="Primary consumer" data-i18n-alt="altPrimary" /><span class="arrow">&rarr;</span>
+            <img src="img/lion.jpg" alt="Apex predator" data-i18n-alt="altApex" />
           </div>
         </div>
       </li>
       <li>
         <span class="step-num">2</span>
         <div class="step-body">
-          <h3>Survive the Rounds</h3>
-          <p>Face 6 rounds of weather events that can help or harm your web.</p>
+          <h3 data-i18n="step2Title">Survive the Rounds</h3>
+          <p data-i18n="step2Body">Face 6 rounds of weather events that can help or harm your web.</p>
           <div class="step-icons" id="stepIcons"></div>
         </div>
       </li>
       <li>
         <span class="step-num">3</span>
         <div class="step-body">
-          <h3>Score Points</h3>
-          <p>Keep your organisms alive, use the chain and recycler bonuses, and get the highest score!</p>
+          <h3 data-i18n="step3Title">Score Points</h3>
+          <p data-i18n="step3Body">Keep your organisms alive, use the chain and recycler bonuses, and get the highest score!</p>
         </div>
       </li>
     </ol>
     <div class="panel-foot">
-      <button class="secondary-btn" id="howtoFullRules" type="button">Full rules</button>
-      <button class="primary-btn" data-close="howtoOverlay" type="button">Got it</button>
+      <button class="secondary-btn" id="howtoFullRules" type="button" data-i18n="fullRules">Full rules</button>
+      <button class="primary-btn" data-close="howtoOverlay" type="button" data-i18n="gotIt">Got it</button>
     </div>
   </div>
 </div>
@@ -200,16 +205,16 @@
   <div class="paper-panel lib-panel">
     <div class="panel-head">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><rect x="3" y="7" width="10" height="13" rx="2"/><rect x="11" y="4" width="10" height="13" rx="2" opacity=".75"/></svg>
-      <h2>Cards Library</h2>
-      <button class="ghost-btn icon panel-close" data-close="libraryOverlay" type="button" aria-label="Close">&#10005;</button>
+      <h2 data-i18n="libTitle">Cards Library</h2>
+      <button class="ghost-btn icon panel-close" data-close="libraryOverlay" type="button" aria-label="Close" data-i18n-aria="close">&#10005;</button>
     </div>
     <div class="lib-tabs" id="libTabs">
-      <button class="lib-tab is-on" data-tier="all" type="button">All</button>
-      <button class="lib-tab" data-tier="producer" type="button">Producers</button>
-      <button class="lib-tab" data-tier="primary" type="button">Primary</button>
-      <button class="lib-tab" data-tier="secondary" type="button">Secondary</button>
-      <button class="lib-tab" data-tier="apex" type="button">Apex</button>
-      <button class="lib-tab" data-tier="recycler" type="button">Recyclers</button>
+      <button class="lib-tab is-on" data-tier="all" type="button" data-i18n="tabAll">All</button>
+      <button class="lib-tab" data-tier="producer" type="button" data-i18n="tabProducers">Producers</button>
+      <button class="lib-tab" data-tier="primary" type="button" data-i18n="tabPrimary">Primary</button>
+      <button class="lib-tab" data-tier="secondary" type="button" data-i18n="tabSecondary">Secondary</button>
+      <button class="lib-tab" data-tier="apex" type="button" data-i18n="tabApex">Apex</button>
+      <button class="lib-tab" data-tier="recycler" type="button" data-i18n="tabRecyclers">Recyclers</button>
     </div>
     <div class="lib-grid" id="libGrid"></div>
   </div>
@@ -218,10 +223,10 @@
 <!-- Card details -->
 <div class="overlay" id="detailsOverlay" hidden>
   <div class="paper-panel details-panel">
-    <button class="ghost-btn icon panel-close details-close" data-close="detailsOverlay" type="button" aria-label="Close">&#10005;</button>
+    <button class="ghost-btn icon panel-close details-close" data-close="detailsOverlay" type="button" aria-label="Close" data-i18n-aria="close">&#10005;</button>
     <div class="details-card" id="detailsCard"></div>
     <div class="details-info">
-      <h2>Card Details</h2>
+      <h2 data-i18n="detailsTitle">Card Details</h2>
       <dl id="detailsList"></dl>
     </div>
   </div>
@@ -232,12 +237,12 @@
   <div class="wood-panel">
     <div class="panel-head">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M3 8l9-5 9 5-9 5-9-5zm0 4l9 5 9-5v5l-9 5-9-5v-5z"/></svg>
-      <h2>Event Deck</h2>
-      <button class="ghost-btn icon panel-close" data-close="eventDeckOverlay" type="button" aria-label="Close">&#10005;</button>
+      <h2 data-i18n="eventDeckTitle">Event Deck</h2>
+      <button class="ghost-btn icon panel-close" data-close="eventDeckOverlay" type="button" aria-label="Close" data-i18n-aria="close">&#10005;</button>
     </div>
     <div class="ev-fan" id="evFan"></div>
     <div class="panel-foot">
-      <button class="secondary-btn" id="evDraw" type="button">Draw Event</button>
+      <button class="secondary-btn" id="evDraw" type="button" data-i18n="drawEvent">Draw Event</button>
     </div>
   </div>
 </div>
@@ -247,39 +252,43 @@
   <div class="paper-panel settings-panel">
     <div class="panel-head">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
-      <h2>Settings</h2>
-      <button class="ghost-btn icon panel-close" data-close="settingsOverlay" type="button" aria-label="Close">&#10005;</button>
+      <h2 data-i18n="setTitle">Settings</h2>
+      <button class="ghost-btn icon panel-close" data-close="settingsOverlay" type="button" aria-label="Close" data-i18n-aria="close">&#10005;</button>
     </div>
     <div class="set-list">
       <div class="set-row">
         <span class="set-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M9 18a3 3 0 1 1-2-2.8V6l11-2v11.2a3 3 0 1 1-2-2.8V7.4L9 8.7z"/></svg></span>
-        <span class="set-label">Music</span>
+        <span class="set-label" data-i18n="music">Music</span>
         <span class="set-ctl"><button class="switch" id="setMusic" type="button" role="switch" aria-checked="false" aria-label="Music"></button></span>
       </div>
       <div class="set-row">
         <span class="set-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <span class="set-label">Sound Effects</span>
+        <span class="set-label" data-i18n="sfx">Sound Effects</span>
         <span class="set-ctl"><button class="switch" id="setSfx" type="button" role="switch" aria-checked="true" aria-label="Sound Effects"></button></span>
       </div>
       <div class="set-row">
         <span class="set-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
-        <span class="set-label">Language</span>
-        <span class="set-ctl"><select class="set-select" id="setLang"><option>English</option></select></span>
+        <span class="set-label" data-i18n="language">Language</span>
+        <span class="set-ctl"><span class="lang-line lang-line-row" role="group" aria-label="Language">
+          <button class="lang-opt" data-lang="ar" type="button" lang="ar">العربية</button>
+          <span class="lang-dot" aria-hidden="true">·</span>
+          <button class="lang-opt" data-lang="en" type="button" lang="en">English</button>
+        </span></span>
       </div>
       <div class="set-row">
         <span class="set-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 7h10a4 4 0 0 1 0 8h-1l-2 4h-2l1-4h-2l-2 4H7l1-4H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/></svg></span>
-        <span class="set-label">Game Mode</span>
+        <span class="set-label" data-i18n="gameMode">Game Mode</span>
         <span class="set-ctl">
           <select class="set-select" id="setMode">
-            <option value="bot">Play against the rival</option>
-            <option value="duo">Two players, one device</option>
+            <option value="bot" data-i18n="modeBot">Play against the rival</option>
+            <option value="duo" data-i18n="modeDuo">Two players, one device</option>
           </select>
         </span>
       </div>
       <div class="set-row">
         <span class="set-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 1 2.3 5.6"/><path d="M4 19v-5h5"/></svg></span>
-        <span class="set-label">New Game</span>
-        <span class="set-ctl"><button class="secondary-btn set-btn" id="setNewGame" type="button">Restart</button></span>
+        <span class="set-label" data-i18n="newGameRow">New Game</span>
+        <span class="set-ctl"><button class="secondary-btn set-btn" id="setNewGame" type="button" data-i18n="restart">Restart</button></span>
       </div>
     </div>
   </div>
@@ -287,9 +296,10 @@
 
 <div class="toasts" id="toasts"></div>
 
-<script src="js/data.js?v=qb21"></script>
-<script src="js/game.js?v=qb21"></script>
-<script src="js/ui.js?v=qb21"></script>
-<script src="js/screens.js?v=qb21"></script>
+<script src="js/i18n.js?v=qb22"></script>
+<script src="js/data.js?v=qb22"></script>
+<script src="js/game.js?v=qb22"></script>
+<script src="js/ui.js?v=qb22"></script>
+<script src="js/screens.js?v=qb22"></script>
 </body>
 </html>

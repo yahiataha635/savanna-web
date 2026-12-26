@@ -1149,3 +1149,48 @@ body{
   .fan-card:nth-child(3){transform:rotate(11deg) translate(54px,10px) scale(.9)}
   .start-eyebrow{font-size:9.5px; letter-spacing:.16em}
 }
+
+/* ==========================================================================
+   language switch (English / العربية)
+   ========================================================================== */
+.lang-line{
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  font-size:12.5px; line-height:1; margin-top:2px;
+}
+.lang-opt{
+  appearance:none; -webkit-appearance:none; border:0; background:none; padding:3px 5px;
+  font:inherit; font-weight:700; color:rgba(246,227,174,.42);
+  cursor:pointer; border-radius:7px; transition:color .15s ease;
+}
+.lang-opt.is-on{color:#EBC766; text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.lang-opt:focus-visible{outline:2px solid #EBC766; outline-offset:2px}
+.lang-dot{color:rgba(246,227,174,.34); font-weight:700}
+.lang-line-row{margin-top:0}
+.set-ctl .lang-line{justify-content:flex-end}
+.settings-panel .lang-opt{color:#9A8A6A}
+.settings-panel .lang-opt.is-on{color:#8A5A12; text-shadow:none}
+.settings-panel .lang-dot{color:#BCAC8A}
+
+/* Arabic: letter-spacing is wrong for connected script, and arrows flip */
+[dir="rtl"] .phase-chip,
+[dir="rtl"] .round-chip,
+[dir="rtl"] .mtab,
+[dir="rtl"] .deck-top,
+[dir="rtl"] .deck-sub,
+[dir="rtl"] .log-title,
+[dir="rtl"] .rl-en,
+[dir="rtl"] .ct-tier,
+[dir="rtl"] .card-name,
+[dir="rtl"] .start-eyebrow,
+[dir="rtl"] .brand-mark,
+[dir="rtl"] .brand-sub,
+[dir="rtl"] .keeper-badge,
+[dir="rtl"] .chain-badge,
+[dir="rtl"] .lib-tab,
+[dir="rtl"] .win-badge,
+[dir="rtl"] .event-head,
+[dir="rtl"] .score-totalrow span{letter-spacing:0}
+[dir="rtl"] .step-chain .arrow{transform:scaleX(-1)}
+[dir="rtl"] .menu-btn{text-align:start}
+[dir="rtl"] .rl-pts,[dir="rtl"] .pscore,[dir="rtl"] .set-label{letter-spacing:0}
+[dir="rtl"] .hand .card.unplayable::after{content:"يحتاج غذاء"}

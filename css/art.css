@@ -310,7 +310,7 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
   }
   .start-screen{
     background-image:
-      linear-gradient(180deg, rgba(20,10,4,.62) 0%, rgba(16,8,3,.34) 30%, rgba(14,7,2,.42) 62%, rgba(10,5,2,.72) 100%),
+      linear-gradient(180deg, rgba(20,10,4,.60) 0%, rgba(17,9,3,.38) 18%, rgba(15,8,3,.28) 40%, rgba(13,7,2,.30) 58%, rgba(11,6,2,.44) 74%, rgba(10,5,2,.70) 92%, rgba(10,5,2,.76) 100%),
       url("../img/bg-savanna-m.webp");
     background-size:cover, cover;
     background-position:center, center center;

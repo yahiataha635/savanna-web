@@ -84,12 +84,13 @@ function startGame(mode) {
       isHuman: mode !== 'bot',
     },
   ];
+  setPlayerNames();
   for (let i = 0; i < HAND_SIZE; i++) {
     drawCard(0);
     drawCard(1);
   }
   clearLog();
-  logLine('Game on: 6 rounds, and the keeper flips an event card every round.', 'good');
+  logLine(t('logGameOn'), 'good');
   renderAll();
   if (G.players[G.activePlayer].isBot) scheduleBotGrow();
 }
@@ -140,8 +141,17 @@ function canPlay(pi, card) {
 
 function foodNames(card) {
   const data = CARDS[card.id];
-  if (!data.eats.length) return 'food';
-  return data.eats.map((id) => CARDS[id].name).join(' or ');
+  if (!data.eats.length) return pick('food', 'الغذاء');
+  return joinOr(data.eats.map((id) => CARDS[id].name));
+}
+
+/* the two player names in the current language */
+function setPlayerNames() {
+  const duo = G.mode === 'duo';
+  G.players[0].name = duo ? pick('Player 1', 'اللاعب 1') : pick('You', 'أنت');
+  G.players[1].name = duo ? pick('Player 2', 'اللاعب 2') : pick('Bot', 'الخصم');
+  G.players[0].avatar = duo ? '1' : pick('Y', 'أ');
+  G.players[1].avatar = duo ? '2' : pick('B', 'خ');
 }
 
 /* ============ GROW ============ */
@@ -165,11 +175,11 @@ function tryPlace(pi, tier) {
   const data = CARDS[card.id];
 
   if (data.tier !== tier) {
-    toast('That card goes in the ' + TIERS[data.tier].en + ' row', 'bad');
+    toast(t('toastWrongRow', { row: tierName(data.tier) }), 'bad');
     return;
   }
   if (!canPlay(pi, card)) {
-    toast(`${data.name} needs ${foodNames(card)} on the board first`, 'bad');
+    toast(t('toastNeeds', { card: data.name, food: foodNames(card) }), 'bad');
     return;
   }
   placeCard(pi, card);
@@ -182,7 +192,7 @@ function placeCard(pi, card) {
   p.board[data.tier].push(card);
   G.selected = null;
   G.playsLeft -= 1;
-  logLine(`<b>${p.name}</b> played ${data.name} (${TIERS[data.tier].points} pts) in ${TIERS[data.tier].en}`, '');
+  logLine(t('logPlayedPts', { name: p.name, card: data.name, pts: TIERS[data.tier].points, row: tierName(data.tier) }), '');
   renderAll();
   afterPlay();
 }
@@ -235,11 +245,11 @@ async function botGrow() {
     p.hand = p.hand.filter((c) => c.uid !== card.uid);
     p.board[data.tier].push(card);
     plays++;
-    logLine(`<b>${p.name}</b> played ${data.name} in ${TIERS[data.tier].en}`, '');
+    logLine(t('logPlayed', { name: p.name, card: data.name, row: tierName(data.tier) }), '');
     renderAll();
     await sleep(650);
   }
-  if (!plays) logLine(`<b>${p.name}</b> had nothing playable and passed`, '');
+  if (!plays) logLine(t('logPassed', { name: p.name }), '');
   await sleep(400);
   startWeather();
 }
@@ -263,7 +273,7 @@ function startWeather() {
   G.phase = 'weather';
   G.activePlayer = -1;
   G.selected = null;
-  logLine(`Round ${G.round}: the keeper (${G.players[G.keeper].name}) flips the event card`, 'event');
+  logLine(t('logRoundKeeper', { n: G.round, name: G.players[G.keeper].name }), 'event');
   renderAll();
   if (G.players[G.keeper].isBot) {
     G.busy = true;
@@ -280,7 +290,7 @@ function flipEvent(autoApply) {
   if (!G.eventDeck.length) G.eventDeck = shuffle(EVENTS);
   const ev = G.eventDeck.pop();
   G.lastEvent = ev;
-  G.lastEventLabel = ev.ar;
+  G.lastEventLabel = ev.nameAr;
   showEventCard(ev);
   if (autoApply) {
     setTimeout(() => applyEvent(), 1800);
@@ -294,7 +304,7 @@ async function applyEvent() {
   G.phase = 'cascade';
   G.busy = true;
   renderAll();
-  logLine(`Event: <b>${ev.name}</b>`, 'event');
+  logLine(t('logEvent', { name: pick(ev.name, ev.nameAr) }), 'event');
 
   if (ev.effect.bonus) {
     Object.entries(ev.effect.bonus).forEach(([tier, n]) => {
@@ -302,7 +312,7 @@ async function applyEvent() {
         G.players[pi].board[tier].forEach((c) => { c.bonus += n; });
       });
     });
-    logLine('The event bonus went onto the cards already on the board', 'good');
+    logLine(t('logBonus'), 'good');
   }
 
   if (ev.effect.addProducer) {
@@ -316,10 +326,10 @@ async function applyEvent() {
             idx = G.deck.findIndex((c) => CARDS[c.id].tier === 'producer');
           }
         }
-        if (idx < 0) { logLine('The deck has no producers left to add', ''); continue; }
+        if (idx < 0) { logLine(t('logNoProducers'), ''); continue; }
         const [card] = G.deck.splice(idx, 1);
         G.players[pi].board.producer.push(card);
-        logLine(`<b>${ev.name}</b> put ${CARDS[card.id].name} into ${G.players[pi].name}'s web`, 'good');
+        logLine(t('logPutProducer', { event: pick(ev.name, ev.nameAr), card: CARDS[card.id].name, name: G.players[pi].name }), 'good');
       }
     }
     renderAll();
@@ -334,7 +344,7 @@ async function applyEvent() {
           if (!list.length) continue;
           const victim = list[rnd(list.length)];
           await killCard(pi, victim.uid);
-          logLine(`<b>${ev.name}</b> took ${CARDS[victim.id].name} from ${G.players[pi].name}`, 'death');
+          logLine(t('logTook', { event: pick(ev.name, ev.nameAr), card: CARDS[victim.id].name, name: G.players[pi].name }), 'death');
         }
         await sleep(220);
       }
@@ -380,17 +390,17 @@ async function resolveCascade() {
           await killCard(pi, card.uid);
           deaths++;
           found = true;
-          logLine(`${CARDS[card.id].name} starved: no ${foodNames(card)} on ${G.players[pi].name}'s board`, 'death');
+          logLine(t('logStarved', { card: CARDS[card.id].name, food: foodNames(card), name: G.players[pi].name }), 'death');
           await sleep(160);
         }
       }
     }
   }
   if (!deaths) {
-    logLine('Cascade done: every creature found its food', 'good');
-    toast('Everyone found their food', 'good');
+    logLine(t('logCascadeOk'), 'good');
+    toast(t('toastFoodOk'), 'good');
   } else {
-    logLine(`Cascade done: ${deaths} creature${deaths === 1 ? '' : 's'} died`, 'death');
+    logLine(t(deaths === 1 ? 'logCascadeDeathsOne' : 'logCascadeDeaths', { n: deaths }), 'death');
   }
   reportWeb();
   await sleep(300);
@@ -403,12 +413,12 @@ function reportWeb() {
     const tiers = ROW_ORDER.filter((t) => b[t].length).length;
     const total = allBoardCards(pi).length;
     if (!total) {
-      logLine(`<b>${G.players[pi].name}</b>: the board is empty`, 'death');
+      logLine(t('logBoardEmpty', { name: G.players[pi].name }), 'death');
       return;
     }
     const chain = ['producer', 'primary', 'secondary', 'apex'].every((t) => b[t].length);
-    if (chain) logLine(`<b>${G.players[pi].name}</b> still has a full chain standing (${tiers} rows)`, 'good');
-    else if (tiers >= 2) logLine(`<b>${G.players[pi].name}</b> has ${tiers} rows and ${total} creatures left`, '');
+    if (chain) logLine(t('logFullChain', { name: G.players[pi].name, n: tiers }), 'good');
+    else if (tiers >= 2) logLine(t('logRowsLeft', { name: G.players[pi].name, n: tiers, total }), '');
   });
 }
 
@@ -431,7 +441,7 @@ function endRound() {
   G.busy = false;
   ensureHand(0);
   renderAll();
-  logLine(`— Round ${G.round} — the keeper is now ${G.players[G.keeper].name}`, 'event');
+  logLine(t('logRoundStart', { n: G.round, name: G.players[G.keeper].name }), 'event');
   if (G.players[0].isBot) scheduleBotGrow();
 }
 
