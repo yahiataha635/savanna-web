@@ -199,14 +199,19 @@ function revealRowsWithCards() {
     return;
   }
   const box = rows.getBoundingClientRect();
-  const first = filled[0];
-  const last = filled[filled.length - 1];
-  const topOf = (el) => rows.scrollTop + (el.getBoundingClientRect().top - box.top);
+  const rect = (e) => e.getBoundingClientRect();
+  const topOf = (e) => rows.scrollTop + (rect(e).top - box.top);
   const maxScroll = () => rows.scrollHeight - rows.clientHeight;
-  /* every filled row fits -> first one under the top edge; otherwise the newest row from its header */
-  const fits = last.getBoundingClientRect().bottom - first.getBoundingClientRect().top <= box.height + 1;
-  const target = Math.round(topOf(fits ? first : last));
-  /* if that row cannot reach the top edge, open just enough room below it so it can */
+  const lastFilled = filled[filled.length - 1];
+  /* where we want to end up: the newest filled row sits on the bottom edge */
+  const desired = Math.round(topOf(lastFilled) + rect(lastFilled).height - box.height);
+  /* but only rest on a row header or a card top, so no card text is ever cut at the top edge */
+  let target = 0;
+  const snapPoints = [0];
+  rows.querySelectorAll('.row').forEach((r) => snapPoints.push(Math.round(topOf(r))));
+  rows.querySelectorAll('.row > .slots > .card').forEach((c) => snapPoints.push(Math.round(topOf(c))));
+  snapPoints.forEach((c) => { if (c <= desired + 1 && c > target) target = c; });
+  /* if that point cannot be reached, open just enough room below the last row */
   if (target > maxScroll() + 1) rows.style.paddingBottom = Math.ceil(target - maxScroll() + 2) + 'px';
   rows.scrollTop = target;
   rows.classList.toggle('is-scrolled', rows.scrollTop > 2);
