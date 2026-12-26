@@ -1150,8 +1150,9 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
 }
 
 @media (max-width:720px){
-  .board .rows{scroll-snap-type:y proximity; scroll-padding-top:2px}
-  .board .rows .row{scroll-snap-align:start; scroll-margin-top:2px}
+  .board .rows{scroll-snap-type:y mandatory; scroll-padding-top:0}
+  .board .rows .row{scroll-snap-align:start; scroll-snap-stop:normal; scroll-margin-top:0}
+  .board .rows .row > .slots > .card{scroll-snap-align:start; scroll-margin-top:0}
 }
 
 /* mobile: one order on both tabs — tabs, board, hand, deck/action bar, round log */

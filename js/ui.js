@@ -196,15 +196,16 @@ function revealRowsWithCards() {
   const box = rows.getBoundingClientRect();
   const first = filled[0].getBoundingClientRect();
   const last = filled[filled.length - 1].getBoundingClientRect();
+  const atRowTop = (el) => rows.scrollTop + (el.getBoundingClientRect().top - box.top);
   if (last.bottom - first.top <= box.height + 1) {
     /* every filled row fits: line the first one up under the top edge */
-    rows.scrollTop += Math.round(first.top - box.top) - 2;
+    rows.scrollTop = atRowTop(first);
   } else if (last.height >= box.height) {
     /* the newest row is taller than the viewport: show it from its header down */
-    rows.scrollTop += Math.round(last.top - box.top) - 2;
+    rows.scrollTop = atRowTop(last);
   } else {
-    /* show the newest row whole, at the bottom of the viewport */
-    rows.scrollTop += Math.round(last.bottom - box.bottom) + 2;
+    /* show the newest row whole, at the bottom of the viewport, snapped to its header */
+    rows.scrollTop = atRowTop(last);
   }
   rows.classList.toggle('is-scrolled', rows.scrollTop > 2);
 }
