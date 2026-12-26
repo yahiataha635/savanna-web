@@ -184,10 +184,25 @@ function syncMobileView() {
   }
 }
 
+
+/* mobile: never leave the player's hand cut off below the board scroll */
+function keepHandOnScreen() {
+  if (window.innerWidth > 720) return;
+  const table = $id('table');
+  const hand = el.board0 && el.board0.querySelector('.hand-wrap');
+  if (!table || !hand) return;
+  const tr = table.getBoundingClientRect();
+  const hr = hand.getBoundingClientRect();
+  if (hr.bottom > tr.bottom - 4) {
+    table.scrollTop += Math.ceil(hr.bottom - tr.bottom) + 8;
+  }
+}
+
 function renderAll() {
   el.board0.innerHTML = boardHTML(0);
   el.board1.innerHTML = boardHTML(1);
   syncMobileView();
+  keepHandOnScreen();
 
   const ph = PHASES[G.phase] || PHASES.grow;
   el.phaseChip.textContent = ph.en;
