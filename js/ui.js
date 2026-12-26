@@ -193,8 +193,10 @@ function keepHandOnScreen() {
   if (!table || !hand) return;
   const tr = table.getBoundingClientRect();
   const hr = hand.getBoundingClientRect();
-  if (hr.bottom > tr.bottom - 16) {
-    table.scrollTop += Math.ceil(hr.bottom - tr.bottom) + 20;
+  const foot = document.querySelector('.center');          // the pinned deck row + action button
+  const limit = Math.min(tr.bottom, foot ? foot.getBoundingClientRect().top : tr.bottom);
+  if (hr.bottom > limit - 8) {
+    table.scrollTop += Math.ceil(hr.bottom - limit) + 10;
   }
 }
 
