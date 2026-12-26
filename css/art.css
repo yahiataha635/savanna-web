@@ -1170,3 +1170,8 @@ body::before{opacity:.16; background-image:radial-gradient(rgba(255,230,170,.14)
     background:linear-gradient(180deg, rgba(34,18,7,.9), rgba(34,18,7,0));}
   .board:has(.rows.is-scrolled) .board-head::after{opacity:1}
 }
+
+/* mobile: each row's header sticks to the top of the board scroll, so a half-scrolled card is hidden behind it */
+@media (max-width:720px){
+  .board .rows .row > .row-label{position:sticky; top:0; z-index:4; box-shadow:0 6px 10px -8px rgba(0,0,0,.9)}
+}
