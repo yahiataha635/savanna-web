@@ -206,7 +206,13 @@ function revealRowsWithCards() {
     /* show the newest row whole, at the bottom of the viewport */
     rows.scrollTop += Math.round(last.bottom - box.bottom) + 2;
   }
+  rows.classList.toggle('is-scrolled', rows.scrollTop > 2);
 }
+
+document.addEventListener('scroll', (e) => {
+  const t = e.target;
+  if (t && t.classList && t.classList.contains('rows')) t.classList.toggle('is-scrolled', t.scrollTop > 2);
+}, true);
 
 function renderAll() {
   el.board0.innerHTML = boardHTML(0);
